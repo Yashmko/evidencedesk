@@ -15,7 +15,7 @@ const report=await file('intake.txt',numbers.map((n,i)=>'Depot'+i+' received '+(
 const sources=[await file('receipts.csv','metric,value\n'+numbers.map((n,i)=>'Depot'+i+' received parcels,'+n).join('\n'))]
 const project={report,sources,model:false}
 let worker:ChildProcess
-function start(){worker=spawn(process.execPath,['src/worker.ts'],{env:{...process.env,DESK_PACE:'60'},stdio:'inherit'})}
+function start(){worker=spawn(process.execPath,['src/worker.ts'],{env:{...process.env,DESK_PACE:'0',DESK_STEP_PAUSE:'50'},stdio:'inherit'})}
 async function stop(){const exit=once(worker,'exit');worker.kill('SIGKILL');await exit}
 async function until(id:string,count:number){
  const limit=Date.now()+60000
@@ -37,8 +37,17 @@ try{
  for(const point of [3,12,21]){
  const id=enqueue(project)
  await until(id,point)
+ const target=point===12?'check_citations':'compare_values'
+ const limit=Date.now()+5000
+ while(true){
+ const row=one('SELECT done,snapshot FROM jobs WHERE id=?',id)!
+ if(Number(row.done)===point&&row.snapshot&&JSON.parse(String(row.snapshot)).nextNodeIds[0]===target)break
+ assert.ok(Date.now()<limit,'Did not reach requested step')
+ await wait(3)
+ }
  await stop()
  const saved=audit(id)!
+ assert.equal(saved.done,point)
  const then=Date.now()
  start()
  await until(id,saved.done+1)
@@ -50,7 +59,8 @@ try{
  const repeatedComparisons=final.events.filter(e=>e.label==='Checking calculations').length-final.done
  assert.equal(duplicateWrites,0)
  assert.equal(repeatedComparisons,0)
- results.push({point,saved:saved.done,recoveryMs,completionMs:Date.now()-then,duplicateWrites,repeatedComparisons,complete:final.done,semanticMatch:true})
+ assert.ok(final.events.some(e=>e.label==='Restored Omega step'&&e.detail===target))
+ results.push({point,resumedAt:target,saved:saved.done,recoveryMs,completionMs:Date.now()-then,duplicateWrites,repeatedComparisons,complete:final.done,semanticMatch:true})
  console.log(results.at(-1))
  }
  writeFileSync('benchmarks/recovery.json',JSON.stringify({timestamp:new Date(),numbers,results},null,2))

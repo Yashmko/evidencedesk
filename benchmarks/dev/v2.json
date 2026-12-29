@@ -1,0 +1,2042 @@
+[
+  {
+    "source": "Ferry",
+    "k": {
+      "text": "In 2011, Ferry served 12 clients.",
+      "verdict": "SUPPORTED",
+      "kind": "count",
+      "refs": [
+        "Ferry served 12 clients in 2011."
+      ],
+      "num": "12"
+    },
+    "predicted": "SUPPORTED",
+    "quotes": [
+      "Ferry served 12 clients in 2011."
+    ],
+    "actual": "12",
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "number": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Ferry",
+    "k": {
+      "text": "Ferry yield was 21%.",
+      "verdict": "CONTRADICTED",
+      "kind": "percentage",
+      "refs": [
+        "Ferry yield was 23%."
+      ],
+      "num": "23",
+      "fix": "Ferry yield was 23%."
+    },
+    "predicted": "CONTRADICTED",
+    "quotes": [
+      "Ferry yield was 23%."
+    ],
+    "actual": "23",
+    "correction": "Ferry yield was 23%.",
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "number": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "edit": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Ferry",
+    "k": {
+      "text": "Ferry revenue was $12,000.",
+      "verdict": "SUPPORTED",
+      "kind": "currency",
+      "refs": [
+        "Ferry revenue was $12,000."
+      ],
+      "num": "12000"
+    },
+    "predicted": "SUPPORTED",
+    "quotes": [
+      "Ferry revenue was $12,000."
+    ],
+    "actual": "12000",
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "number": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Ferry",
+    "k": {
+      "text": "In 2011, Ferry recorded 12 incidents.",
+      "verdict": "INSUFFICIENT EVIDENCE",
+      "kind": "wrong year",
+      "refs": [
+        "Ferry recorded 12 incidents in 2010."
+      ]
+    },
+    "predicted": "INSUFFICIENT EVIDENCE",
+    "quotes": [],
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Ferry",
+    "k": {
+      "text": "Ferry employees logged 12 hours.",
+      "verdict": "INSUFFICIENT EVIDENCE",
+      "kind": "population",
+      "refs": [
+        "Ferry visitors logged 12 hours."
+      ]
+    },
+    "predicted": "INSUFFICIENT EVIDENCE",
+    "quotes": [],
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Ferry",
+    "k": {
+      "text": "Ferry payroll was $12.",
+      "verdict": "INSUFFICIENT EVIDENCE",
+      "kind": "absent",
+      "refs": []
+    },
+    "predicted": "INSUFFICIENT EVIDENCE",
+    "quotes": [],
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Ferry",
+    "k": {
+      "text": "Ferry mass was 12 kg.",
+      "verdict": "NEEDS HUMAN REVIEW",
+      "kind": "unit",
+      "refs": [
+        "Ferry mass was 12 km."
+      ]
+    },
+    "predicted": "NEEDS HUMAN REVIEW",
+    "quotes": [
+      "Ferry mass was 12 km."
+    ],
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Ferry",
+    "k": {
+      "text": "Ferry dispatch latency decreased by 15%.",
+      "verdict": "CONTRADICTED",
+      "kind": "relative",
+      "refs": [
+        "Ferry dispatch latency,60,48,ms"
+      ],
+      "num": "20",
+      "fix": "Ferry dispatch latency decreased by 20%."
+    },
+    "predicted": "CONTRADICTED",
+    "quotes": [
+      "Ferry dispatch latency,60,48,ms"
+    ],
+    "actual": "20",
+    "correction": "Ferry dispatch latency decreased by 20%.",
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "number": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "edit": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Ferry",
+    "k": {
+      "text": "Ferry adoption increased by 4 percentage points.",
+      "verdict": "SUPPORTED",
+      "kind": "points",
+      "refs": [
+        "Ferry adoption,21,25,%"
+      ],
+      "num": "4"
+    },
+    "predicted": "SUPPORTED",
+    "quotes": [
+      "Ferry adoption,21,25,%"
+    ],
+    "actual": "4",
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "number": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Ferry",
+    "k": {
+      "text": "Ferry losses increased by 50%.",
+      "verdict": "NEEDS HUMAN REVIEW",
+      "kind": "zero",
+      "refs": [
+        "Ferry losses,0,12,"
+      ]
+    },
+    "predicted": "NEEDS HUMAN REVIEW",
+    "quotes": [
+      "Ferry losses,0,12,"
+    ],
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Ferry",
+    "k": {
+      "text": "Ferry inventory was 12 units.",
+      "verdict": "CONFLICTING EVIDENCE",
+      "kind": "versions",
+      "refs": [
+        "Ferry inventory was 12 units.",
+        "Ferry inventory was 16 units."
+      ]
+    },
+    "predicted": "CONFLICTING EVIDENCE",
+    "quotes": [
+      "Ferry inventory was 12 units.",
+      "Ferry inventory was 16 units."
+    ],
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Ferry",
+    "k": {
+      "text": "Ferry load was 12.2 kg.",
+      "verdict": "SUPPORTED",
+      "kind": "rounding",
+      "refs": [
+        "Ferry load was 12.24 kg."
+      ],
+      "num": "12.2"
+    },
+    "predicted": "SUPPORTED",
+    "quotes": [
+      "Ferry load was 12.24 kg."
+    ],
+    "actual": "12.2",
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "number": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Ferry",
+    "k": {
+      "text": "Ferry distance was 12 km.",
+      "verdict": "CONTRADICTED",
+      "kind": "conversion",
+      "refs": [
+        "Ferry distance was 13000 m."
+      ],
+      "num": "13",
+      "fix": "Ferry distance was 13 km."
+    },
+    "predicted": "CONTRADICTED",
+    "quotes": [
+      "Ferry distance was 13000 m."
+    ],
+    "actual": "13",
+    "correction": "Ferry distance was 13 km.",
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "number": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "edit": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Ferry",
+    "k": {
+      "text": "Ferry capacity was 12 beds.",
+      "verdict": "INSUFFICIENT EVIDENCE",
+      "kind": "unrelated",
+      "refs": [
+        "Ferry vacancies were 12 beds."
+      ]
+    },
+    "predicted": "INSUFFICIENT EVIDENCE",
+    "quotes": [],
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Ferry",
+    "k": {
+      "text": "Ferry temperature was -12 °C.",
+      "verdict": "SUPPORTED",
+      "kind": "signed",
+      "refs": [
+        "Ferry temperature was -12 °C."
+      ],
+      "num": "-12"
+    },
+    "predicted": "SUPPORTED",
+    "quotes": [
+      "Ferry temperature was -12 °C."
+    ],
+    "actual": "-12",
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "number": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Ferry",
+    "k": {
+      "text": "Ferry output ratio was 3:1.",
+      "verdict": "SUPPORTED",
+      "kind": "ratio",
+      "refs": [
+        "Ferry output ratio was 36:12."
+      ],
+      "num": "3"
+    },
+    "predicted": "SUPPORTED",
+    "quotes": [
+      "Ferry output ratio was 36:12."
+    ],
+    "actual": "3",
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "number": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Quarry",
+    "k": {
+      "text": "In 2013, Quarry served 18 clients.",
+      "verdict": "SUPPORTED",
+      "kind": "count",
+      "refs": [
+        "Quarry served 18 clients in 2013."
+      ],
+      "num": "18"
+    },
+    "predicted": "SUPPORTED",
+    "quotes": [
+      "Quarry served 18 clients in 2013."
+    ],
+    "actual": "18",
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "number": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Quarry",
+    "k": {
+      "text": "Quarry yield was 23%.",
+      "verdict": "CONTRADICTED",
+      "kind": "percentage",
+      "refs": [
+        "Quarry yield was 25%."
+      ],
+      "num": "25",
+      "fix": "Quarry yield was 25%."
+    },
+    "predicted": "CONTRADICTED",
+    "quotes": [
+      "Quarry yield was 25%."
+    ],
+    "actual": "25",
+    "correction": "Quarry yield was 25%.",
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "number": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "edit": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Quarry",
+    "k": {
+      "text": "Quarry revenue was $18,000.",
+      "verdict": "SUPPORTED",
+      "kind": "currency",
+      "refs": [
+        "Quarry revenue was $18,000."
+      ],
+      "num": "18000"
+    },
+    "predicted": "SUPPORTED",
+    "quotes": [
+      "Quarry revenue was $18,000."
+    ],
+    "actual": "18000",
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "number": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Quarry",
+    "k": {
+      "text": "In 2013, Quarry recorded 18 incidents.",
+      "verdict": "INSUFFICIENT EVIDENCE",
+      "kind": "wrong year",
+      "refs": [
+        "Quarry recorded 18 incidents in 2012."
+      ]
+    },
+    "predicted": "INSUFFICIENT EVIDENCE",
+    "quotes": [],
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Quarry",
+    "k": {
+      "text": "Quarry employees logged 18 hours.",
+      "verdict": "INSUFFICIENT EVIDENCE",
+      "kind": "population",
+      "refs": [
+        "Quarry visitors logged 18 hours."
+      ]
+    },
+    "predicted": "INSUFFICIENT EVIDENCE",
+    "quotes": [],
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Quarry",
+    "k": {
+      "text": "Quarry payroll was $18.",
+      "verdict": "INSUFFICIENT EVIDENCE",
+      "kind": "absent",
+      "refs": []
+    },
+    "predicted": "INSUFFICIENT EVIDENCE",
+    "quotes": [],
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Quarry",
+    "k": {
+      "text": "Quarry mass was 18 kg.",
+      "verdict": "NEEDS HUMAN REVIEW",
+      "kind": "unit",
+      "refs": [
+        "Quarry mass was 18 km."
+      ]
+    },
+    "predicted": "NEEDS HUMAN REVIEW",
+    "quotes": [
+      "Quarry mass was 18 km."
+    ],
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Quarry",
+    "k": {
+      "text": "Quarry dispatch latency decreased by 15%.",
+      "verdict": "CONTRADICTED",
+      "kind": "relative",
+      "refs": [
+        "Quarry dispatch latency,90,72,ms"
+      ],
+      "num": "20",
+      "fix": "Quarry dispatch latency decreased by 20%."
+    },
+    "predicted": "CONTRADICTED",
+    "quotes": [
+      "Quarry dispatch latency,90,72,ms"
+    ],
+    "actual": "20",
+    "correction": "Quarry dispatch latency decreased by 20%.",
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "number": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "edit": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Quarry",
+    "k": {
+      "text": "Quarry adoption increased by 4 percentage points.",
+      "verdict": "SUPPORTED",
+      "kind": "points",
+      "refs": [
+        "Quarry adoption,23,27,%"
+      ],
+      "num": "4"
+    },
+    "predicted": "SUPPORTED",
+    "quotes": [
+      "Quarry adoption,23,27,%"
+    ],
+    "actual": "4",
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "number": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Quarry",
+    "k": {
+      "text": "Quarry losses increased by 50%.",
+      "verdict": "NEEDS HUMAN REVIEW",
+      "kind": "zero",
+      "refs": [
+        "Quarry losses,0,18,"
+      ]
+    },
+    "predicted": "NEEDS HUMAN REVIEW",
+    "quotes": [
+      "Quarry losses,0,18,"
+    ],
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Quarry",
+    "k": {
+      "text": "Quarry inventory was 18 units.",
+      "verdict": "CONFLICTING EVIDENCE",
+      "kind": "versions",
+      "refs": [
+        "Quarry inventory was 18 units.",
+        "Quarry inventory was 22 units."
+      ]
+    },
+    "predicted": "CONFLICTING EVIDENCE",
+    "quotes": [
+      "Quarry inventory was 18 units.",
+      "Quarry inventory was 22 units."
+    ],
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Quarry",
+    "k": {
+      "text": "Quarry load was 18.2 kg.",
+      "verdict": "SUPPORTED",
+      "kind": "rounding",
+      "refs": [
+        "Quarry load was 18.24 kg."
+      ],
+      "num": "18.2"
+    },
+    "predicted": "SUPPORTED",
+    "quotes": [
+      "Quarry load was 18.24 kg."
+    ],
+    "actual": "18.2",
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "number": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Quarry",
+    "k": {
+      "text": "Quarry distance was 18 km.",
+      "verdict": "CONTRADICTED",
+      "kind": "conversion",
+      "refs": [
+        "Quarry distance was 19000 m."
+      ],
+      "num": "19",
+      "fix": "Quarry distance was 19 km."
+    },
+    "predicted": "CONTRADICTED",
+    "quotes": [
+      "Quarry distance was 19000 m."
+    ],
+    "actual": "19",
+    "correction": "Quarry distance was 19 km.",
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "number": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "edit": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Quarry",
+    "k": {
+      "text": "Quarry capacity was 18 beds.",
+      "verdict": "INSUFFICIENT EVIDENCE",
+      "kind": "unrelated",
+      "refs": [
+        "Quarry vacancies were 18 beds."
+      ]
+    },
+    "predicted": "INSUFFICIENT EVIDENCE",
+    "quotes": [],
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Quarry",
+    "k": {
+      "text": "Quarry temperature was -18 °C.",
+      "verdict": "SUPPORTED",
+      "kind": "signed",
+      "refs": [
+        "Quarry temperature was -18 °C."
+      ],
+      "num": "-18"
+    },
+    "predicted": "SUPPORTED",
+    "quotes": [
+      "Quarry temperature was -18 °C."
+    ],
+    "actual": "-18",
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "number": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Quarry",
+    "k": {
+      "text": "Quarry output ratio was 3:1.",
+      "verdict": "SUPPORTED",
+      "kind": "ratio",
+      "refs": [
+        "Quarry output ratio was 54:18."
+      ],
+      "num": "3"
+    },
+    "predicted": "SUPPORTED",
+    "quotes": [
+      "Quarry output ratio was 54:18."
+    ],
+    "actual": "3",
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "number": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Vale",
+    "k": {
+      "text": "In 2012, Vale served 15 clients.",
+      "verdict": "SUPPORTED",
+      "kind": "count",
+      "refs": [
+        "Vale served 15 clients in 2012."
+      ],
+      "num": "15"
+    },
+    "predicted": "SUPPORTED",
+    "quotes": [
+      "Vale served 15 clients in 2012."
+    ],
+    "actual": "15",
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "number": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Vale",
+    "k": {
+      "text": "Vale yield was 22%.",
+      "verdict": "CONTRADICTED",
+      "kind": "percentage",
+      "refs": [
+        "Vale yield was 24%."
+      ],
+      "num": "24",
+      "fix": "Vale yield was 24%."
+    },
+    "predicted": "CONTRADICTED",
+    "quotes": [
+      "Vale yield was 24%."
+    ],
+    "actual": "24",
+    "correction": "Vale yield was 24%.",
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "number": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "edit": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Vale",
+    "k": {
+      "text": "Vale revenue was $15,000.",
+      "verdict": "SUPPORTED",
+      "kind": "currency",
+      "refs": [
+        "Vale revenue was $15,000."
+      ],
+      "num": "15000"
+    },
+    "predicted": "SUPPORTED",
+    "quotes": [
+      "Vale revenue was $15,000."
+    ],
+    "actual": "15000",
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "number": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Vale",
+    "k": {
+      "text": "In 2012, Vale recorded 15 incidents.",
+      "verdict": "INSUFFICIENT EVIDENCE",
+      "kind": "wrong year",
+      "refs": [
+        "Vale recorded 15 incidents in 2011."
+      ]
+    },
+    "predicted": "INSUFFICIENT EVIDENCE",
+    "quotes": [],
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Vale",
+    "k": {
+      "text": "Vale employees logged 15 hours.",
+      "verdict": "INSUFFICIENT EVIDENCE",
+      "kind": "population",
+      "refs": [
+        "Vale visitors logged 15 hours."
+      ]
+    },
+    "predicted": "INSUFFICIENT EVIDENCE",
+    "quotes": [],
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Vale",
+    "k": {
+      "text": "Vale payroll was $15.",
+      "verdict": "INSUFFICIENT EVIDENCE",
+      "kind": "absent",
+      "refs": []
+    },
+    "predicted": "INSUFFICIENT EVIDENCE",
+    "quotes": [],
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Vale",
+    "k": {
+      "text": "Vale mass was 15 kg.",
+      "verdict": "NEEDS HUMAN REVIEW",
+      "kind": "unit",
+      "refs": [
+        "Vale mass was 15 km."
+      ]
+    },
+    "predicted": "NEEDS HUMAN REVIEW",
+    "quotes": [
+      "Vale mass was 15 km."
+    ],
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Vale",
+    "k": {
+      "text": "Vale dispatch latency decreased by 15%.",
+      "verdict": "CONTRADICTED",
+      "kind": "relative",
+      "refs": [
+        "Vale dispatch latency,75,60,ms"
+      ],
+      "num": "20",
+      "fix": "Vale dispatch latency decreased by 20%."
+    },
+    "predicted": "CONTRADICTED",
+    "quotes": [
+      "Vale dispatch latency,75,60,ms"
+    ],
+    "actual": "20",
+    "correction": "Vale dispatch latency decreased by 20%.",
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "number": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "edit": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Vale",
+    "k": {
+      "text": "Vale adoption increased by 4 percentage points.",
+      "verdict": "SUPPORTED",
+      "kind": "points",
+      "refs": [
+        "Vale adoption,22,26,%"
+      ],
+      "num": "4"
+    },
+    "predicted": "SUPPORTED",
+    "quotes": [
+      "Vale adoption,22,26,%"
+    ],
+    "actual": "4",
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "number": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Vale",
+    "k": {
+      "text": "Vale losses increased by 50%.",
+      "verdict": "NEEDS HUMAN REVIEW",
+      "kind": "zero",
+      "refs": [
+        "Vale losses,0,15,"
+      ]
+    },
+    "predicted": "NEEDS HUMAN REVIEW",
+    "quotes": [
+      "Vale losses,0,15,"
+    ],
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Vale",
+    "k": {
+      "text": "Vale inventory was 15 units.",
+      "verdict": "CONFLICTING EVIDENCE",
+      "kind": "versions",
+      "refs": [
+        "Vale inventory was 15 units.",
+        "Vale inventory was 19 units."
+      ]
+    },
+    "predicted": "CONFLICTING EVIDENCE",
+    "quotes": [
+      "Vale inventory was 15 units.",
+      "Vale inventory was 19 units."
+    ],
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Vale",
+    "k": {
+      "text": "Vale load was 15.2 kg.",
+      "verdict": "SUPPORTED",
+      "kind": "rounding",
+      "refs": [
+        "Vale load was 15.24 kg."
+      ],
+      "num": "15.2"
+    },
+    "predicted": "SUPPORTED",
+    "quotes": [
+      "Vale load was 15.24 kg."
+    ],
+    "actual": "15.2",
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "number": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Vale",
+    "k": {
+      "text": "Vale distance was 15 km.",
+      "verdict": "CONTRADICTED",
+      "kind": "conversion",
+      "refs": [
+        "Vale distance was 16000 m."
+      ],
+      "num": "16",
+      "fix": "Vale distance was 16 km."
+    },
+    "predicted": "CONTRADICTED",
+    "quotes": [
+      "Vale distance was 16000 m."
+    ],
+    "actual": "16",
+    "correction": "Vale distance was 16 km.",
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "number": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "edit": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Vale",
+    "k": {
+      "text": "Vale capacity was 15 beds.",
+      "verdict": "INSUFFICIENT EVIDENCE",
+      "kind": "unrelated",
+      "refs": [
+        "Vale vacancies were 15 beds."
+      ]
+    },
+    "predicted": "INSUFFICIENT EVIDENCE",
+    "quotes": [],
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Vale",
+    "k": {
+      "text": "Vale temperature was -15 °C.",
+      "verdict": "SUPPORTED",
+      "kind": "signed",
+      "refs": [
+        "Vale temperature was -15 °C."
+      ],
+      "num": "-15"
+    },
+    "predicted": "SUPPORTED",
+    "quotes": [
+      "Vale temperature was -15 °C."
+    ],
+    "actual": "-15",
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "number": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  },
+  {
+    "source": "Vale",
+    "k": {
+      "text": "Vale output ratio was 3:1.",
+      "verdict": "SUPPORTED",
+      "kind": "ratio",
+      "refs": [
+        "Vale output ratio was 45:15."
+      ],
+      "num": "3"
+    },
+    "predicted": "SUPPORTED",
+    "quotes": [
+      "Vale output ratio was 45:15."
+    ],
+    "actual": "3",
+    "sdk": {
+      "verdict": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "extraction": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "citation": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      },
+      "number": {
+        "name": "equals",
+        "output": 1,
+        "reason": "EQUAL",
+        "runtime": 0,
+        "output_type": "score"
+      }
+    }
+  }
+]

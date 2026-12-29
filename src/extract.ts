@@ -2,9 +2,9 @@ import {rows} from './ingest.ts'
 import type {Quantity,Statement,Source,Passage} from './types.ts'
 const units:Record<string,string>={percent:'%',percentage:'%',pp:'pp','percentage point':'pp','percentage points':'pp',milliseconds:'ms',millisecond:'ms',seconds:'s',second:'s',sec:'s',minutes:'min',hours:'h',days:'day',meters:'m',metres:'m',kilometers:'km',kilometres:'km',grams:'g',kilograms:'kg',usd:'$',eur:'€',gbp:'£',dollars:'$',million:'million',billion:'billion'}
 export function unit(s:string){return units[s.toLowerCase()]??s.toLowerCase()}
-const num=/(?<![\p{L}\d_])([$€£₹]?)\s*([+−-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(?:\s*(%|(?:percentage points?|percent|pp|milliseconds?|seconds?|sec|minutes|hours|days|met(?:er|re)s|kilomet(?:er|re)s|grams|kilograms|dollars|usd|gbp|eur|ms|min|s|h|kg|g|km|cm|mm|m|mb|gb|kwh|kw|w|°c|°f)\b))?/giu
+const num=/(?<![\p{L}\d_])([$€£₹]?)\s{0,5}([+−-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(?:\s*(%|(?:percentage points?|percent|pp|milliseconds?|seconds?|sec|minutes|hours|days|met(?:er|re)s|kilomet(?:er|re)s|grams|kilograms|dollars|usd|gbp|eur|ms|min|s|h|kg|g|km|cm|mm|m|mb|gb|kwh|kw|w|°c|°f)\b))?/giu
 const year=/^(19|20)\d\d$/
-const ignore=new Set('a an the was has were of is are had have at for in to from with by on as its their and reported reports recorded number total value metric data showed shows stood reached about around approximately roughly estimated nearly measured per than between before after baseline final initial end start increased decreased improved declined grew fell went down up rose dropped reduced higher lower more less increase decrease growth change difference ratio times compared versus vs according during units unit'.split(' '))
+const ignore=new Set('a an the was has were of is are had have at for in to from with by on as its their and reported reports recorded number value metric data showed shows stood reached about around approximately roughly estimated nearly measured than between before after baseline final initial end start increased decreased improved declined grew fell went down up rose dropped reduced higher lower more less increase decrease growth change difference ratio times compared versus vs according during units unit'.split(' '))
 const down=/\b(decreas\w*|fell|reduc\w*|declin\w*|dropped|down|lower|less)\b/i,up=/\b(increas\w*|grew|rose|up|higher|more|growth)\b/i
 const magnitude=/\b(million|billion|thousand|trillion)\b/i
 export function statement(text:string,page=1,start=0,force=false):Statement{
@@ -17,11 +17,13 @@ export function statement(text:string,page=1,start=0,force=false):Statement{
  else values.push({raw,n:n.replaceAll(',','').replace('−','-'),unit:unit(prefix||suffix||''),index:index+whole.indexOf(raw)})
  return ' '
  })
- const terms=[...new Set((rest.toLowerCase().match(/[\p{L}][\p{L}\d-]*/gu)??[]).filter(w=>!ignore.has(w)).map(w=>w.replace(/s$/,'').replace(/^response$/,'latency').replace(/^time$/,'latency')))]
- const dir=down.test(text)?'decrease':up.test(text)?'increase':''
+ const terms=[...new Set((rest.toLowerCase().replace(/\bresponse (?:time|latency)\b/g,'latency').match(/[\p{L}][\p{L}\d-]*/gu)??[]).filter(w=>!ignore.has(w)).map(w=>w.replace(/s$/,'')))]
+ const dir=down.test(text)||(/\bimproved\b/i.test(text)&&terms.includes('latency'))?'decrease':up.test(text)?'increase':''
+ if(values.length===3&&/\bfrom\b/i.test(text)&&['%','pp'].includes(values[0].unit)&&values[0].index<text.search(/\bfrom\b/i))values.push(values.shift()!)
  const u=values.at(-1)?.unit
- const op=magnitude.test(text)||/\b(not|no|never|under|over|at least|at most|less than|more than|forecast|projected|may|could)\b/i.test(text)?'review':
+ const op=magnitude.test(text)||/\b(improved)\b/i.test(text)&&!dir||/\d[eE][+-]?\d|\d\s*\/\s*\d|[<>≤≥]|(?:^|\s)\.\d|\d\s*[–-]\s*[-−]\d/.test(text)||/\b(not|no|never|under|over|at least|at most|less than|more than|forecast|projected|may|could)\b/i.test(text)?'review':
  /\bratio\b|\d\s*:\s*\d|\btimes\b/i.test(text)?'ratio':
+ values.length===2&&/\bfrom\b/i.test(text)?'pair':
  u==='pp'?dir+' points':dir&&u==='%'?dir+' percent':
  values.length===2&&/\bbetween\b|\d\s*[-–—]\s*\d|\bto\b/i.test(text)&&!dir&&!/\bfrom\b/i.test(text)?'range':
  values.length===2&&(/\bfrom\b|\bbefore\b|\bafter\b/i.test(text)||dir)?'pair':
@@ -33,7 +35,8 @@ function sentences(doc:Source,split:boolean){
  doc.pages.forEach((p,i)=>{
  for(const m of p.matchAll(/[^\n]+/g)){
  for(const s of m[0].matchAll(/.+?(?:[.!?;](?=\s|$)|$)/g)){
- const parts=split?s[0].split(/\s+(?:and|while|but)\s+(?=[A-Za-z][^,;]*?\d)/i):[s[0]]
+ if(s[0].length>10000)throw Error('Split very long passages into shorter lines.')
+ const parts=split&&/\d/.test(s[0])?s[0].split(/(?<=\d[\w%., ]{0,25})\s+(?:and|while|but)\s+(?=[A-Za-z][^,;]*?\d)/i):[s[0]]
  let pos=0
  for(const part of parts){
  const t=part.trim(),at=s[0].indexOf(t,pos)
@@ -65,6 +68,7 @@ export function passages(docs:Source[]):Passage[]{
  const ctx=cols.filter(k=>!keys.includes(k)&&k!=='unit').map(k=>fields[k]).join(' ')
  const st=statement(ctx,1,start)
  if(fields.year)st.years=[fields.year]
+ else if(fields.period)st.years=[fields.period]
  if(!keys.length){
  const numeric=cols.filter(k=>!['year','period'].includes(k)&&/^[$£€+-]?\d/.test(fields[k]))
  if(numeric.length===1){keys.push(numeric[0]);st.terms=statement(ctx+' '+numeric[0].replaceAll('_',' ')).terms}
@@ -72,7 +76,11 @@ export function passages(docs:Source[]):Passage[]{
  const order=['before','start','initial','baseline','min','low','numerator']
  keys.sort((a,b)=>Number(order.includes(b))-Number(order.includes(a)))
  st.values=keys.flatMap(k=>statement(fields[k],1,0,true).values.map(v=>({...v,unit:v.unit||unit(fields.unit??'')})))
- st.op=keys.includes('low')||keys.includes('min')?'range':keys.includes('numerator')?'ratio':keys.length===2?'pair':'value'
+ const ambiguous=keys.some(k=>{
+ const q=statement(fields[k],1,0,true)
+ return q.values.length!==1||q.values[0].raw!==fields[k]||!!(q.values[0].unit&&fields.unit&&q.values[0].unit!==unit(fields.unit))
+ })
+ st.op=ambiguous||st.op==='review'&&magnitude.test(ctx)||keys.length===2&&order.includes(keys[0])===order.includes(keys[1])?'review':keys.includes('low')||keys.includes('min')?'range':keys.includes('numerator')?'ratio':keys.length===2?'pair':'value'
  st.scope=Object.fromEntries(cols.filter(k=>!keys.includes(k)).map(k=>[k,fields[k]]))
  return {...st,text:quote,end:start+quote.length,row:i+2,source,fields}
  })

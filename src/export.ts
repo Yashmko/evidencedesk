@@ -12,7 +12,7 @@ export function draft(a:Audit){
  }
  return pages.join('\n\n')
 }
-const escape=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const escapeHTML=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 function references(a:Audit,f:Finding){return f.candidates.map(p=>{const d=a.sources[p.source];return '['+(p.source+1)+'] '+d.name+(p.row?' row '+p.row:' p. '+p.page)+' · '+p.text+(p.reason?' — '+p.reason:'')})}
 function blocks(a:Audit){
  const out=[['h1','EvidenceDesk'],['h2',a.title],['p',a.created+' · '+a.status+' · '+a.done+' / '+a.total+' findings'],['p',Object.entries(a.summary??{}).map(([k,v])=>k+' '+v).join(' · ')],['p','Approved edits '+a.findings.filter(f=>f.decision==='approved').length+' · Unresolved issues '+a.findings.filter(f=>f.verdict!=='SUPPORTED'&&!f.decision).length],['p','Limited to recognized numerical statements and supplied evidence. Check scope, rounding and source quality before publication.']]
@@ -32,7 +32,7 @@ export async function render(a:Audit,format:keyof typeof formats){
  if(format==='md')return draft(a)
  if(format==='json')return JSON.stringify({...a,draft:draft(a)},null,2)
  if(format==='csv')return [['ID','Page','Claim','Verdict','Explanation','Evidence','Formula','Result','Unit','Correction','Decision'],...a.findings.map(f=>[f.id,f.claim.page,f.claim.text,f.verdict,f.explanation,references(a,f).join('\n'),f.calculation?.expression,f.calculation?.result,f.calculation?.unit,f.correction,f.decision])].map(row=>row.map(v=>'"'+String(v??'').replace(/^([\s]*[=@+\-\t\r])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n')
- if(format==='html')return '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>EvidenceDesk audit</title><style>body{font:17px/1.6 system-ui;color:#202824;background:#fafaf6;margin:5% auto;max-width:760px;padding:20px;overflow-wrap:anywhere}h1,h3{font:36px Georgia}h2{font-size:15px;border-top:1px solid #ccd5cf;padding-top:24px;color:#245b49}h3{font-size:24px}blockquote,code{margin:10px 0;display:block;white-space:pre-wrap;padding:14px;background:#e7ede8}</style>'+blocks(a).map(([tag,s])=>'<'+tag+'>'+escape(s)+'</'+tag+'>').join('')
+ if(format==='html')return '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>EvidenceDesk audit</title><style>body{font:17px/1.6 system-ui;color:#202824;background:#fafaf6;margin:5% auto;max-width:760px;padding:20px;overflow-wrap:anywhere}h1,h3{font:36px Georgia}h2{font-size:15px;border-top:1px solid #ccd5cf;padding-top:24px;color:#245b49}h3{font-size:24px}blockquote,code{margin:10px 0;display:block;white-space:pre-wrap;padding:14px;background:#e7ede8}</style>'+blocks(a).map(([tag,s])=>'<'+tag+'>'+escapeHTML(s)+'</'+tag+'>').join('')
  const pdf=new PDFDocument({size:'A4',margin:54,info:{Title:'EvidenceDesk · '+a.title}})
  const chunks:Buffer[]=[]
  const promise=new Promise<Buffer>((resolve,reject)=>{pdf.on('data',x=>chunks.push(x));pdf.on('end',()=>resolve(Buffer.concat(chunks)));pdf.on('error',reject)})

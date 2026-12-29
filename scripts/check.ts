@@ -25,7 +25,7 @@ export function check(a:Audit & {draft:string},dir?:string){
  if(calc){
  calculations++
  const [x,y,z]=calc.operands.map(n=>new Decimal(n))
- const result=calc.operation==='value'?x.mul(y):calc.operation==='ratio'?x.div(y).mul(z??1):calc.operation==='relative'?x.minus(y).mul(100).div(z):calc.operation==='difference'?x.minus(y).mul(z??1):null
+ const result=calc.operation==='value'?x.mul(y):calc.operation==='ratio'?x.div(y).mul(z??1):calc.operation==='relative'?x.minus(y).div(z).mul(100):calc.operation==='difference'?x.minus(y).mul(z??1):null
  assert.equal(result?.toString()??x+' → '+y,calc.result)
  const t=c.op==='ratio'?c.values[0]:c.values.at(-1)!
  const round=(n:Decimal,k:string)=>n.toFixed(k.split('.')[1]?.length??0)

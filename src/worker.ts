@@ -47,7 +47,7 @@ async function work(id:string){
  data={count:claims.length};break
  case 'find_evidence':{
  const hits=retrieve(c,ps)
- if(project.model&&process.env.OLLAMA_MODEL&&hits.length>1){
+ if(project.model&&process.env.DESK_MODEL&&hits.length>1){
  const group=hits.slice(0,5).filter(p=>p.reason===hits[0].reason)
  try{
  const i=await localRanker().rank(c,group)
@@ -84,14 +84,16 @@ async function work(id:string){
  while(slot<=claims.length){
  const plan:Step[]=slot<0?['extract_claims']:slot===claims.length?['publish_audit']:steps
  const graph:AgentWorkflow={id:'audit-'+workflow+'-'+(slot+1),name:'Verify report',entryNodeIds:[plan[0]],nodes:plan.map(name=>({id:name,kind:'tool',config:{tool:name,arguments:{audit:'{{input.audit}}'}}})),edges:plan.slice(1).map((target,i)=>({id:'edge'+i,source:plan[i],target}))}
- const runner=new AgentWorkflowRunner({runtime:app.runtime,journal:false,onEvent:e=>{
+ const runner=new AgentWorkflowRunner({runtime:app.runtime,journal:false,onEvent:async e=>{
  if(e.kind==='workflow.checkpointed'&&e.checkpoint?.phase==='after_superstep'&&e.checkpoint.nextNodeIds.length){
  const saved=JSON.stringify(e.checkpoint)
  guard(()=>run('UPDATE jobs SET snapshot=?,checkpoint=? WHERE id=?',saved,now(),id))
+ if(process.env.DESK_STEP_PAUSE)await wait(Math.min(500,Number(process.env.DESK_STEP_PAUSE)))
  }
  }})
  const input={input:{audit:id},sessionId:workflow}
  const saved=one('SELECT snapshot FROM jobs WHERE id=?',id)?.snapshot
+ if(saved)guard(()=>event(id,'Restored Omega step',JSON.parse(String(saved)).nextNodeIds.join(', ')))
  const result=saved?await runner.resume(graph,input,{checkpoint:JSON.parse(String(saved))}):await runner.run(graph,input)
  if(result.status!=='succeeded')throw Error(result.steps.at(-1)?.error?.toString()||'Tool execution failed.')
  guard(()=>{

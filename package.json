@@ -15,7 +15,10 @@
     "check": "node scripts/check.ts",
     "typecheck": "tsc",
     "lint": "biome lint src web scripts tests benchmarks/*.ts",
-    "format": "prettier --write \"src/**/*.ts\" \"web/**/*.{tsx,css}\" \"scripts/*.ts\" \"tests/*.ts\" \"benchmarks/*.ts\" index.html"
+    "format": "prettier --write \"src/**/*.ts\" \"web/**/*.{tsx,css}\" \"scripts/*.ts\" \"tests/*.ts\" \"benchmarks/*.ts\" index.html",
+    "record": "node scripts/record.ts",
+    "results": "node scripts/results.ts",
+    "test:model": "node scripts/model.ts"
   },
   "license": "MIT",
   "type": "module",
@@ -53,5 +56,8 @@
     "prettier": "3.10.3",
     "typescript": "7.1.2",
     "vite": "8.4.6"
+  },
+  "overrides": {
+    "@opentelemetry/core": "2.8.0"
   }
 }

@@ -1,6 +1,7 @@
+import {createPortal} from 'react-dom'
 import {createRoot} from 'react-dom/client'
-import {useEffect,useState,useRef,type ReactNode} from 'react'
-import {ArrowRight,ArrowLeft,ArrowUpRight,History,Settings2,Upload,FileText,Paperclip,ChevronRight,ChevronLeft,LockKeyhole,Check,CheckCircle2,CircleHelp,TriangleAlert,Copy,Download,Trash2,X,BookOpen,Search,RotateCcw,FileSpreadsheet,ClipboardList,Plus,Pause,Play,Activity,Scale,Layers,CornerDownRight,Highlighter} from 'lucide-react'
+import {useEffect,useState,useRef,useCallback,type ReactNode} from 'react'
+import {ArrowRight,ArrowLeft,ArrowUpRight,History,Settings2,Upload,FileText,Paperclip,ChevronRight,LockKeyhole,Check,CheckCircle2,CircleHelp,TriangleAlert,Copy,Download,Trash2,X,BookOpen,Search,RotateCcw,FileSpreadsheet,ClipboardList,Plus,Pause,Play,Activity,Scale,Layers,CornerDownRight,Highlighter} from 'lucide-react'
 import {statuses,type Audit,type Source,type Summary,type Finding,type Candidate,type Verdict} from '../src/types.ts'
 import './style.css'
 type Config={samples:string[][],preview:Finding,model:string}
@@ -27,7 +28,7 @@ async function upload(file:File){
 function Modal({name,close,children}:{name:string,close:()=>void,children:ReactNode}){
  const ref=useRef<HTMLDialogElement>(null)
  useEffect(()=>{const d=ref.current!;d.showModal();return()=>d.close()},[])
- return <dialog ref={ref} onCancel={close} aria-label={name}><div className="between"><h2>{name}</h2><button aria-label="Close" onClick={close}><X/></button></div>{children}</dialog>
+ return createPortal(<dialog ref={ref} onCancel={close} aria-label={name}><div className="between"><h2>{name}</h2><button type="button" aria-label="Close" onClick={close}><X/></button></div>{children}</dialog>,document.body)
 }
 function Illustration({f,open}:{f:Finding,open:()=>void}){
  const p=f.candidates[0],calc=f.calculation!,q=f.claim.values[0]
@@ -48,7 +49,7 @@ function Illustration({f,open}:{f:Finding,open:()=>void}){
  </svg></div>
  <div className="mathline">{calc.expression} <b>= {calc.rounded}%</b></div>
  <div className="note"><CornerDownRight/> {f.correction}</div>
- <button className="traceLink" onClick={open}>Explore this example <ArrowUpRight/></button>
+ <button type="button" className="traceLink" onClick={open}>Explore this example <ArrowUpRight/></button>
  </div></div>
  </aside>
 }
@@ -69,16 +70,16 @@ function Home({config,launch,samples,model,busy}:{config:Config,launch:Launch,sa
  <h1>Every number should<br/>have a <em>witness.</em></h1>
  <p className="lede">Check numerical claims against their sources before you publish.</p>
  <div className="composer">
- <div className="tabs"><button aria-pressed={!paste} onClick={()=>setPaste(false)}><Upload/>Upload report</button><button aria-pressed={paste} onClick={()=>setPaste(true)}><FileText/>Paste text</button></div>
+ <div className="tabs"><button type="button" aria-pressed={!paste} onClick={()=>setPaste(false)}><Upload/>Upload report</button><button type="button" aria-pressed={paste} onClick={()=>setPaste(true)}><FileText/>Paste text</button></div>
  <input hidden ref={input} type="file" accept=".pdf,.txt,.md" onChange={e=>{setReport(e.target.files?.[0]);e.target.value='';setError('')}}/>
- {paste?<textarea aria-label="Report text" placeholder="Paste your report here…" value={text} onChange={e=>setText(e.target.value)}/>:<button className="drop" onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();setReport(e.dataTransfer.files[0])}} onClick={()=>input.current?.click()}>
+ {paste?<textarea aria-label="Report text" placeholder="Paste your report here…" value={text} onChange={e=>setText(e.target.value)}/>:<button type="button" className="drop" onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();setReport(e.dataTransfer.files[0])}} onClick={()=>input.current?.click()}>
  <FileText/><span>{report?report.name:<>Drop a report here or <u>browse files</u></>}</span><small>{report?'Choose a different report':'PDF, TXT or Markdown · Up to 3 MB'}</small></button>}
- {files.length>0&&<div className="filelist">{files.map((f,i)=><button key={f.name+i} onClick={()=>setFiles(files.filter((_,j)=>j!==i))}>{f.name}<X/></button>)}</div>}
+ {files.length>0&&<div className="filelist">{files.map((f,i)=><button type="button" key={f.name+i} onClick={()=>setFiles(files.filter((_,j)=>j!==i))}>{f.name}<X/></button>)}</div>}
  <input ref={evidence} type="file" hidden multiple accept=".txt,.md,.pdf,.csv" onChange={e=>{setFiles([...files,...Array.from(e.target.files??[])]);e.target.value=''}}/>
- <div className="between composeFoot"><button onClick={()=>evidence.current?.click()}><Paperclip/>Add evidence</button><button className="primary" disabled={busy} onClick={submit}>{busy?'Reading files…':'Verify report'}<ArrowRight/></button></div>
+ <div className="between composeFoot"><button type="button" onClick={()=>evidence.current?.click()}><Paperclip/>Add evidence</button><button type="button" className="primary" disabled={busy} onClick={submit}>{busy?'Reading files…':'Verify report'}<ArrowRight/></button></div>
  </div>
  {error&&<p role="alert">{error}</p>}
- <div className="below between"><button onClick={samples}><BookOpen/>Try a sample<ChevronRight/></button><small><LockKeyhole/>{model?'Local model ranking':'Local verification'}</small></div>
+ <div className="below between"><button type="button" onClick={samples}><BookOpen/>Try a sample<ChevronRight/></button><small><LockKeyhole/>{model?'Local model ranking':'Local verification'}</small></div>
  </section><Illustration f={config.preview} open={()=>launch({sample:0})}/></main>
 }
 function SourceView({p,d}:{p:Candidate,d:Source}){
@@ -95,32 +96,32 @@ function Inspector({a,i,act}:{a:Audit,i:number,act:(kind:string,slot?:number)=>v
  if(!f)return <p>Awaiting a saved finding for this claim.</p>
  const calc=f.calculation
  async function copy(){
- try{await navigator.clipboard.writeText([f.claim.text,f.verdict,f.explanation,...f.candidates.map(p=>a.sources[p.source].name+' · '+p.text),calc?.expression,calc?.result,f.correction].filter(Boolean).join('\n'));setCopied('Copied')}catch{setCopied('Copy unavailable')}
+ try{await navigator.clipboard.writeText([f.claim.text,f.verdict,f.explanation,...f.candidates.filter((p,j)=>!p.reason||j===0).map(p=>a.sources[p.source].name+' · '+p.text),calc?.expression,calc?.result,f.correction].filter(Boolean).join('\n'));setCopied('Copied')}catch{setCopied('Copy unavailable')}
  }
  return <section className="inspector">
- <div className="between"><span className="kicker">Evidence trace · {String(i+1).padStart(2,'0')}</span><button aria-label="Copy finding" onClick={copy}><Copy/>{copied}</button></div>
+ <div className="between"><span className="kicker">Evidence trace · {String(i+1).padStart(2,'0')}</span><button type="button" aria-label="Copy finding" onClick={copy}><Copy/>{copied}</button></div>
  <h3>{f.claim.text}</h3><div className={'verdict '+tone(f.verdict)}>{f.verdict===statuses[0]?<CheckCircle2/>:<TriangleAlert/>}{label(f.verdict)}</div>
  <p>{f.explanation}</p>
- {f.candidates.map((p,j)=><div className="citation" key={j}>
- <div className="between"><small><FileSpreadsheet/>{a.sources[p.source].name} · {p.row?'Row '+p.row:'p. '+p.page}</small><button onClick={()=>setPass(p)}>View evidence<ArrowUpRight/></button></div>
+ {f.candidates.filter((p,j)=>!p.reason||j===0).map(p=><div className="citation" key={p.source+'-'+p.page+'-'+p.start}>
+ <div className="between"><small><FileSpreadsheet/>{a.sources[p.source].name} · {p.row?'Row '+p.row:'p. '+p.page}</small><button type="button" onClick={()=>setPass(p)}>View evidence<ArrowUpRight/></button></div>
  {p.fields?<div className="fields">{Object.entries(p.fields).map(([k,v])=><div key={k}><small>{k}</small>{v}</div>)}</div>:<blockquote>{p.text}</blockquote>}
- {p.reason&&<small>{p.reason}</small>}</div>)}
- {calc&&<div className="calc"><span className="kicker">Calculation</span><code>{calc.expression} = <b>{calc.rounded} {calc.unit}</b></code></div>}
+ </div>)}
+ {calc&&<div className="calc"><span className="kicker">Calculation</span><code>{calc.expression} = <b>{calc.rounded}{calc.unit==='%'?'':' '}{calc.unit}</b></code></div>}
  {f.correction&&<div className="edit"><span className="kicker">Suggested correction</span><h3>{f.correction}</h3>
- {f.decision?<div className="between"><strong>Correction {f.decision}</strong><button onClick={()=>act('reset',i)}><RotateCcw/>Undo</button></div>:<div className="actions"><button className="primary" onClick={()=>act('approved',i)}><Check/>Approve correction</button><button onClick={()=>act('rejected',i)}><X/>Reject</button></div>}</div>}
+ {f.decision?<div className="between"><strong>Correction {f.decision}</strong><button type="button" onClick={()=>act('reset',i)}><RotateCcw/>Undo</button></div>:<div className="actions"><button type="button" className="primary" onClick={()=>act('approved',i)}><Check/>Approve correction</button><button type="button" onClick={()=>act('rejected',i)}><X/>Reject</button></div>}</div>}
  {pass&&<Modal name="Source passage" close={()=>setPass(undefined)}><SourceView p={pass} d={a.sources[pass.source]}/></Modal>}
  </section>
 }
 function Manuscript({a,selected,select}:{a:Audit,selected:number,select:(i:number)=>void}){
- return <div className="manuscript">{a.report.pages.map((text,page)=>{
+ return <div className="manuscript"><small className="tip">Select a highlight to see the evidence trace.</small>{a.report.pages.map((text,page)=>{
  let at=0
  const parts:ReactNode[]=[]
  a.claims.forEach((c,i)=>{
  if(c.page!==page+1)return
- parts.push(text.slice(at,c.start),<button key={i} aria-current={selected===i} className={a.findings[i]?tone(a.findings[i].verdict):''} onClick={()=>select(i)}>{c.text}</button>)
+ parts.push(text.slice(at,c.start),<button type="button" key={c.start} aria-current={selected===i} className={a.findings[i]?tone(a.findings[i].verdict):''} onClick={()=>select(i)}>{c.text}</button>)
  at=c.end
  })
- return <article key={page}><small>PAGE {page+1}</small>{parts}{text.slice(at)}</article>
+ return <article key={a.report.sha256+page}><small>PAGE {page+1}</small>{parts}{text.slice(at)}</article>
  })}</div>
 }
 function AuditView({a,act}:{a:Audit,act:(kind:string,slot?:number)=>void}){
@@ -131,42 +132,43 @@ function AuditView({a,act}:{a:Audit,act:(kind:string,slot?:number)=>void}){
  function select(i:number){setSelected(i);setMobile(true)}
  const counts=statuses.map(v=>a.findings.filter(f=>f.verdict===v).length)
  return <main className="review">
- <div className="between"><small><FileText/>{a.title}</small><small>{a.model?'Local model requested':'Deterministic · Local'}</small></div>
+ <div className="between"><small><FileText/>{a.title}</small><small>{a.model?(a.events.some(e=>e.label==='Local model ranked candidates')?'Local model · Ranked':a.events.some(e=>e.label==='Model unavailable')?'Deterministic · Fallback':'Local model · Optional'):'Deterministic · Local'}</small></div>
  <div className="between heading"><h2>{complete?(count?count+' claim'+(count===1?' needs':'s need')+' your attention.':'All '+a.total+' claims verified.'):a.stage}</h2>
- {complete?<button className="primary" onClick={()=>setExporting(true)}><Download/>Final audit</button>:pending(a)?<button onClick={()=>act('cancel')}><Pause/>Cancel</button>:<button onClick={()=>act('resume')}><Play/>Resume</button>}</div>
- <div className="bar">{complete?counts.map((n,i)=><div key={i} className={tone(statuses[i])} style={{width:n/a.total*100+'%'}}/>):<div className="tone0" style={{width:a.done/(a.total||1)*100+'%'}}/>}</div>
- <div className="summary between"><div className="actions">{complete?counts.map((n,i)=>n>0&&<span key={i} className={tone(statuses[i])}>● {n} {title[i]}</span>):<strong>{a.done} / {a.total||'…'} claims checked</strong>}</div>
- <details><summary>Execution timeline</summary><div className="timeline"><strong>Omega · {a.attempts>1?'Resumed':'Run'} {a.attempts}</strong><small>Last checkpoint · {a.checkpoint?stamp(a.checkpoint):'Pending'}</small>{a.events.slice().reverse().map((e,i)=><p key={i}>{new Date(e.at).toLocaleTimeString()} · {e.label} {e.detail}</p>)}</div></details></div>
+ {complete?<button type="button" className="primary" onClick={()=>setExporting(true)}><Download/>Final audit</button>:pending(a)?<button type="button" onClick={()=>act('cancel')}><Pause/>Cancel</button>:<button type="button" onClick={()=>act('resume')}><Play/>Resume</button>}</div>
+ <div className="bar">{complete?counts.map((n,i)=><div key={statuses[i]} className={tone(statuses[i])} style={{width:n/a.total*100+'%'}}/>):<div className="tone0" style={{width:a.done/(a.total||1)*100+'%'}}/>}</div>
+ <div className="summary between"><div className="actions">{complete?counts.map((n,i)=>n>0&&<span key={statuses[i]} className={tone(statuses[i])}>● {n} {title[i]}</span>):<strong>{a.done} / {a.total||'…'} claims checked</strong>}</div>
+ <details><summary>Execution timeline</summary><div className="timeline"><strong>Omega · {a.attempts>1?'Resumed':'Run'} {a.attempts}</strong><small>Last checkpoint · {a.checkpoint?stamp(a.checkpoint):'Pending'}</small>{a.events.slice().reverse().map((e,i)=><p key={e.at+e.label+i}>{new Date(e.at).toLocaleTimeString()} · {e.label} {e.detail}</p>)}</div></details></div>
  {a.status==='failed'&&<p role="alert">{a.events.at(-1)?.detail}</p>}
  <div className={'panes '+(mobile?'showTrace':'')}>
  <section className="paper">
- <div className="tabs"><button aria-pressed={report} onClick={()=>setReport(true)}><FileText/>Original report</button><button aria-pressed={!report} onClick={()=>setReport(false)}><ClipboardList/>Findings ({a.done})</button></div>
+ <div className="tabs"><button type="button" aria-pressed={report} onClick={()=>setReport(true)}><FileText/>Original report</button><button type="button" aria-pressed={!report} onClick={()=>setReport(false)}><ClipboardList/>Findings ({a.done})</button></div>
  {report?<Manuscript a={a} selected={index} select={select}/>:<>
  <select aria-label="Filter findings" value={filter} onChange={e=>setFilter(e.target.value)}>{['All claims',...title].map(t=><option key={t}>{t}</option>)}</select>
  {!list.length&&<p>No findings in this group.</p>}
- {list.map(({f,i})=><button key={i} aria-current={index===i} className="row" onClick={()=>select(i)}><small className={tone(f.verdict)}>{i+1} · {label(f.verdict)} {f.decision}</small>{f.claim.text}</button>)}</>}
+ {list.map(({f,i})=><button type="button" key={f.id} aria-current={index===i} className="row" onClick={()=>select(i)}><small className={tone(f.verdict)}>{i+1} · {label(f.verdict)} {f.decision}</small>{f.claim.text}</button>)}</>}
  </section>
  <div className="tracepane">
- <button className="back" onClick={()=>setMobile(false)}><ArrowLeft/>Back to report & findings</button>
+ <button type="button" className="back" onClick={()=>setMobile(false)}><ArrowLeft/>Back to report & findings</button>
  {a.findings.length?<Inspector key={index} a={a} i={index} act={act}/>:<div className="waiting"><Activity/><h3>{a.stage}</h3><p>Saved findings appear here. Reopen this audit from History at any time.</p></div>}
  </div></div>
  {exporting&&<Modal name="Final audit" close={()=>setExporting(false)}>
  <p>{a.done} reviewed · {a.findings.filter(f=>f.decision==='approved').length} approved edits · {a.findings.filter(f=>!f.decision&&f.verdict!=='SUPPORTED').length} unresolved issues</p>
  {a.findings.filter(f=>f.decision==='approved').map(f=><blockquote key={f.id}>{f.correction}</blockquote>)}
  {Object.entries({pdf:'PDF audit',html:'Standalone evidence report',json:'Complete JSON with sources',csv:'CSV claim ledger',md:'Draft with approved edits only'}).map(([ext,desc])=><a className="download" key={ext} href={'/api/export/'+a.id+'/'+ext} download><Download/>{desc}<small>{ext.toUpperCase()}</small></a>)}
- <h3>Bibliography</h3>{a.sources.map((s,i)=><p key={i}>[{i+1}] {s.name} · {stamp(s.retrieved)}</p>)}{!a.sources.length&&<p>No evidence files supplied.</p>}</Modal>}
+ <h3>Bibliography</h3>{a.sources.map((s,i)=><p key={s.sha256+i}>[{i+1}] {s.name} · {stamp(s.retrieved)}</p>)}{!a.sources.length&&<p>No evidence files supplied.</p>}</Modal>}
  </main>
 }
 function App(){
  const [config,setConfig]=useState<Config>(),[modal,setModal]=useState(''),[a,setAudit]=useState<Audit>(),[history,setHistory]=useState<Summary[]>([]),[query,setQuery]=useState(''),[model,setModel]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState('')
  const [id,setId]=useState(location.hash.slice(1))
  const close=()=>setModal('')
- const fail=(e:Error)=>setError(e.message)
- const open=(id='')=>{location.hash=id;close();setError('');window.scrollTo(0,0)}
+ const fail=useCallback((e:Error)=>setError(e.message),[])
+ const open=useCallback((id='')=>{location.hash=id;setModal('');setError('');window.scrollTo(0,0)},[])
  useEffect(()=>{
  api('config').then(setConfig).catch(fail)
  window.onhashchange=()=>{setId(location.hash.slice(1));setAudit(undefined)}
- },[])
+ return()=>{window.onhashchange=null}
+ },[fail])
  useEffect(()=>{
  if(!id)return
  let live=true,seq=0
@@ -181,7 +183,7 @@ function App(){
  stream.onerror=()=>setError('Reconnecting to local server…')
  stream.onopen=()=>setError('')
  return()=>{live=false;stream.close()}
- },[id])
+ },[id,fail,open])
  async function launch(data:unknown){
  setBusy(true);setError('');close()
  try{open((await api('audit',data)).id)}catch(e){fail(e as Error)}finally{setBusy(false)}
@@ -196,19 +198,19 @@ function App(){
  }catch(e){fail(e as Error)}
  }
  return <><header><div className="nav between">
- <button className="brand" onClick={()=>open()}><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M2 6 18 1v7L2 13zm0 10 22-7v7L2 23zm0 10 29-9v7L2 33z"/></svg>EvidenceDesk</button>
- <nav>{id&&<button onClick={()=>open()} aria-label="New audit"><Plus/><span>New audit</span></button>}<button aria-label="History" onClick={()=>api('history').then(h=>{setHistory(h);setModal('History')}).catch(fail)}><History/><span>History</span></button>
- <button aria-label="How it works" onClick={()=>setModal('How it works')}><CircleHelp/><span>How it works</span></button>
- <button aria-label="Settings" title="Settings" onClick={()=>setModal('Settings')}><Settings2/></button></nav>
+ <button type="button" className="brand" onClick={()=>open()}><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M2 6 18 1v7L2 13zm0 10 22-7v7L2 23zm0 10 29-9v7L2 33z"/></svg>EvidenceDesk</button>
+ <nav>{id&&<button type="button" onClick={()=>open()} aria-label="New audit"><Plus/><span>New audit</span></button>}<button type="button" aria-label="History" onClick={()=>api('history').then(h=>{setHistory(h);setModal('History')}).catch(fail)}><History/><span>History</span></button>
+ <button type="button" aria-label="How it works" onClick={()=>setModal('How it works')}><CircleHelp/><span>How it works</span></button>
+ <button type="button" aria-label="Settings" title="Settings" onClick={()=>setModal('Settings')}><Settings2/></button></nav>
  </div></header>
  {error&&<p className="error" role="alert">{error}</p>}
  {!config?<p className="loading">Opening workspace…</p>:id?a?<AuditView key={id} a={a} act={act}/>:<p className="loading">Opening audit…</p>:<Home config={config} model={model} busy={busy} launch={launch} samples={()=>setModal('Try a sample')}/>}
  {modal&&<Modal name={modal} close={close}>
- {modal==='Try a sample'&&['Performance report','A citation from another year','Fifty states · recovery drill'].map((name,i)=><button key={name} className="row" onClick={()=>launch({sample:i})}>{name}<small>{config?.samples[i].join(' + ')} · {i?'US Census Bureau':'Synthetic sample'} <ArrowRight/></small></button>)}
+ {modal==='Try a sample'&&['Performance report','A citation from another year','Fifty states · recovery drill'].map((name,i)=><button type="button" key={name} className="row" onClick={()=>launch({sample:i})}>{name}<small>{config?.samples[i].join(' + ')} · {i?'US Census Bureau':'Synthetic sample'} <ArrowRight/></small></button>)}
  {modal==='History'&&<><label><Search/><input placeholder="Search audits" aria-label="Search audits" value={query} onChange={e=>setQuery(e.target.value)}/></label>
  {!history.length&&<p>Your local audits will appear here.</p>}
- {history.filter(h=>h.title.toLowerCase().includes(query.toLowerCase())).map(h=><div key={h.id} className="between"><button className="row" onClick={()=>open(h.id)}>{h.title}<small>{stamp(h.created)} · {h.status} · {h.done}/{h.total}</small></button><button aria-label={'Delete '+h.title} onClick={()=>act('delete',undefined,h.id)}><Trash2/></button></div>)}</>}
- {modal==='Settings'&&<><h3>Verification mode</h3><p>Deterministic arithmetic and local source checks. Files stay in this installation until you delete the audit.</p><label><input type="checkbox" disabled={!config?.model} checked={model} onChange={e=>setModel(e.target.checked)}/> Rank matching passages with local Ollama</label><p>{config?.model||'No local model configured.'} This optional setting applies to your next uploads in this session. Samples always use deterministic mode.</p></>}
+ {history.filter(h=>h.title.toLowerCase().includes(query.toLowerCase())).map(h=><div key={h.id} className="between"><button type="button" className="row" onClick={()=>open(h.id)}>{h.title}<small>{stamp(h.created)} · {h.status} · {h.done}/{h.total}</small></button><button type="button" aria-label={'Delete '+h.title} onClick={()=>act('delete',undefined,h.id)}><Trash2/></button></div>)}</>}
+ {modal==='Settings'&&<><h3>Verification mode</h3><p>Deterministic arithmetic and local source checks. Files stay in this installation until you delete the audit.</p><label><input type="checkbox" disabled={!config?.model} checked={model} onChange={e=>setModel(e.target.checked)}/> Rank matching passages with local llama.cpp</label><p>{config?.model||'No local model configured.'} This optional setting applies to your next uploads in this session. Samples always use deterministic mode.</p></>}
  {modal==='How it works'&&<>{[[Highlighter,'Add a report','Use English text or a text PDF. One numerical statement per sentence works best.'],[Layers,'Attach sources','Supply text, PDF or CSV evidence. Use metric, year, value, unit or metric, before, after, unit columns. Match the report’s wording.'],[Scale,'Inspect each finding','Omega runs the checks locally. Missing support stays unresolved. Review scopes, source quality and rounding before approving edits.'],[Check,'Export a draft','Only approved edits change the exported text. The original stays intact.']].map(([Icon,h,p])=>{const I=Icon as typeof Check;return <section key={String(h)}><h3><I/> {String(h)}</h3><p>{String(p)}</p></section>})}</>}
  </Modal>}
  </>

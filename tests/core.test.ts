@@ -38,3 +38,46 @@ test('year-like parcel counts remain claims',async()=>{
  const st=extract(await file('a.txt','Depot2 received 1929 parcels. Depot11 received 2044 parcels.'))
  assert.deepEqual(st.map(c=>c.values[0].n),['1929','2044'])
 })
+for(const [text,evidence,outcome,num] of [
+ ['Battery life rose by 25% from 4 h to 5 h.','metric,before,after,unit\nBattery life,4,5,h','SUPPORTED','25'],
+ ['Response time improved by 25%.','metric,before,after,unit\nLatency,250,200,ms','CONTRADICTED','20'],
+ ['Uptake rose by 12 percentage points.','metric,before,after,unit\nUptake,8,20,%','SUPPORTED','12'],
+ ['Uptake rose by 12%.','metric,before,after,unit\nUptake,8,20,%','CONTRADICTED','150'],
+ ['Defects increased by 9%.','metric,before,after\nDefects,0,3','NEEDS HUMAN REVIEW'],
+ ['An adult weighed 59 kg.','metric,value,unit\nadult weighed,59,km','NEEDS HUMAN REVIEW'],
+ ['Expenses were €2,300.','metric,value,unit\nExpenses,2300,EUR','SUPPORTED'],
+ ['Duration was 1.5 s.','metric,value,unit\nDuration,1500,ms','SUPPORTED'],
+ ['Pulse was between 56 and 76.','metric,min,max\nPulse,56,76','SUPPORTED'],
+ ['Distance decreased from 16 km to 14 km.','metric,before,after,unit\nDistance,16,14,km','SUPPORTED'],
+ ['Distance was 25 m.','metric,value,unit\nDistance,24.83,m','SUPPORTED'],
+ ['Ratio of cats to dogs was 3:2.','metric,numerator,denominator\ncats dogs,6,4','SUPPORTED'],
+ ['Orders were 99.','metric,value\nOrders,99\nOrders,100','CONFLICTING EVIDENCE'],
+ ['Orders were 99.','metric,value\nOrders,99\nOrders,99','SUPPORTED'],
+ ['Rate was 10%.','metric,value\nRate,10%\nRate,11%','CONFLICTING EVIDENCE'],
+ ['In 2016, employment was 45%.','metric,year,value\nEmployment,2017,45%','INSUFFICIENT EVIDENCE'],
+ ['In 2016, adult employment was 45%.','metric,year,value\nYouth employment,2016,45%','INSUFFICIENT EVIDENCE'],
+ ['Storage was 10 GB.','metric,value\nStorage,10 GB extra','NEEDS HUMAN REVIEW'],
+ ['The dose was 9 g.','','INSUFFICIENT EVIDENCE'],
+] as const)test(text+' '+outcome,async()=>{
+ const c=extract(await file('r.md',text))[0]
+ const f=verify('id',c,retrieve(c,evidence?passages([await file('e.csv',evidence)]):[]))
+ assert.equal(f.verdict,outcome,JSON.stringify(f))
+ if(num)assert.equal(f.calculation?.rounded,num)
+})
+test('offsets and multiple clauses',async()=>{
+ const text='Costs were $20 and sales were $30.'
+ const claims=extract(await file('r.md',text))
+ assert.deepEqual(claims.map(c=>text.slice(c.start,c.end)),['Costs were $20','sales were $30.'])
+})
+test('reject bad files',async()=>{
+ for(const [name,x] of [['empty.txt',''],['x.csv','x,y\na'],['x.pdf','hi'],['x.jpg','text'],['large.md','x'.repeat(4e6)]])await assert.rejects(file(name,x))
+})
+test('provider is bounded and validates its reply',async()=>{
+ const {localRanker}=await import('../src/provider.ts')
+ const c=extract(await file('r.md','Rate was 4%.'))[0]
+ const hits=retrieve(c,passages([await file('e.txt',c.text)]))
+ const response=(content:string)=>async()=>Response.json({choices:[{message:{content}}]})
+ assert.equal(await localRanker(response('{"index":0}')).rank(c,hits),0)
+ await assert.rejects(localRanker(response('{"index":94}')).rank(c,hits))
+ await assert.rejects(localRanker(async(_,opts)=>{await new Promise((_,reject)=>{const timer=setTimeout(reject,100);opts?.signal?.addEventListener('abort',()=>{clearTimeout(timer);reject(Error('timeout'))})});return new Response()},5).rank(c,hits),/timeout/)
+})

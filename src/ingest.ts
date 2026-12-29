@@ -27,7 +27,7 @@ async function pdf(buf:Buffer){
  }finally{await task.destroy()}
 }
 export async function ingest({name,data}:Upload,report=false):Promise<Source>{
- if(!/^[^/\\\x00-\x1F]{1,120}\.(txt|md|pdf|csv)$/i.test(name)||report&&/\.csv$/i.test(name))throw Error('Use PDF, TXT or MD for a report. CSV is evidence only.')
+ if([...name].some(c=>c.charCodeAt(0)<32)||!/^[^/\\]{1,120}\.(txt|md|pdf|csv)$/i.test(name)||report&&/\.csv$/i.test(name))throw Error('Use PDF, TXT or MD for a report. CSV is evidence only.')
  const buf=Buffer.from(data,'base64')
  if(buf.length>3*1024*1024)throw Error('File exceeds 3 MiB.')
  let pages:string[]

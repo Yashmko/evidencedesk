@@ -30,7 +30,7 @@ async function parse(data:z.infer<typeof input>):Promise<Project>{
  parsing=true
  try{return await new Promise((resolve,reject)=>{
  const child=fork('src/parse-child.ts',{execArgv:['--max-old-space-size=240'],timeout:20000,killSignal:'SIGKILL'})
- child.once('message',(v:Project&{error?:string})=>v.error?reject(Error(v.error)):resolve({...v,model:data.model&&!!process.env.OLLAMA_MODEL}))
+ child.once('message',(v:Project&{error?:string})=>v.error?reject(Error(v.error)):resolve({...v,model:data.model&&!!process.env.DESK_MODEL}))
  child.once('error',reject)
  child.once('exit',()=>reject(Error('File could not be read within processing limits.')))
  child.send(data)
@@ -40,7 +40,7 @@ app.get('/api/config',async()=>{
  const report=await ingest(fixture(samples[0][0]))
  const evidence=await ingest(fixture(samples[0][1]))
  const c=extract(report)[0]
- return {model:process.env.OLLAMA_MODEL||'',preview:verify('preview',c,retrieve(c,passages([evidence]))),samples}
+ return {model:process.env.DESK_MODEL||'',preview:verify('preview',c,retrieve(c,passages([evidence]))),samples}
 })
 app.get('/api/history',async()=>history())
 app.post('/api/audit',async req=>{

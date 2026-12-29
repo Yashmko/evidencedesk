@@ -12,7 +12,8 @@ export function evaluate(f:Finding,project:Project){
  const checks:Record<string,number>={statement:Number(metric(project.report.pages[c.page-1].slice(c.start,c.end),c.text).output)}
  for(const [i,p] of f.candidates.entries()){
  const page=project.sources[p.source].pages[p.page-1]
- checks['passage'+i]=Number(metric(page.slice(p.start,p.end),p.text).output)
+ const snippet=page.slice(p.start,p.end)
+ checks['passage'+i]=snippet===p.text?Number(metric(snippet,p.text).output):0
  }
  if(f.correction&&f.calculation)checks.correction=Number(metric(f.correction,f.calculation.rounded,true).output)
  checks.grounded=Number(metric(String(!['CONTRADICTED','SUPPORTED'].includes(f.verdict)||!!(f.calculation&&f.candidates[0]&&!f.candidates[0].reason)),'true').output)

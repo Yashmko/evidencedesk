@@ -19,7 +19,7 @@ export function retrieve(c:Statement,all:Passage[],v=2){
  const common=c.terms.filter(t=>p.terms.includes(t)).length
  if(!common&&!cited)continue
  let reason=''
- if(!common||v===2&&(common!==c.terms.length||common!==p.terms.length))reason='Entity, metric or population differs.'
+ if(!common||v===2&&(common!==c.terms.length||common!==p.terms.length||p.terms.join(' ')!==c.terms.join(' ')&&!p.fields))reason='Entity, metric or population differs.'
  else if(v===2&&c.years.join()!==p.years.join())reason='Period mismatch. Report '+(c.years.join('–')||'unspecified')+', source '+(p.years.join('–')||'unspecified')+'.'
  const score=(reason?0:10)+common/Math.max(1,c.terms.length+p.terms.length)
  hits.push({...p,score,reason})
@@ -28,6 +28,7 @@ export function retrieve(c:Statement,all:Passage[],v=2){
 }
 function compute(c:Statement,p:Candidate,v:number){
  const vs=p.values,q=c.values.at(-1)!
+ if(/\b(from|by)\b/i.test(c.text)&&/\bto\b/i.test(c.text)&&c.values.length===1&&c.op!=='value')throw Error('Cannot distinguish a change from the final value.')
  if(c.op==='review'||p.op==='review'||!vs.length||[...c.values,...vs].some(x=>x.n.length>17))throw Error('Ambiguous quantity, scope or precision. Check the source manually.')
  const [a,b]=vs
  const x=new Decimal(a.n),op=c.op
@@ -42,7 +43,7 @@ function compute(c:Statement,p:Candidate,v:number){
  return {ok,calc:{expression:a.raw+' → '+b.raw,operation:op,operands:[l.toString(),r.toString()],result:l+' → '+r,unit:display,rounded:round(l,first)+' → '+round(r,last)}}
  }
  if(op==='ratio'){
- if(v===1||vs.length!==2||p.op!=='ratio'||c.values.length>2)throw Error('A labeled numerator and denominator are required.')
+ if(q.unit||v===1||vs.length!==2||p.op!=='ratio'||c.values.length>2)throw Error('A labeled numerator and denominator are required.')
  const y=new Decimal(b.n).mul(scale(b.unit,a.unit))
  if(y.isZero())throw Error('Zero denominator.')
  result=x.div(y);expression=x+' ÷ '+y;operation='ratio';operands=[x.toString(),y.toString()]
@@ -91,11 +92,12 @@ export function verify(id:string,claim:Statement,candidates:Candidate[],v=2):Fin
  const {calc,ok,target}=results[0]
  if(results.some(r=>r.calc.result!==calc.result))return abstain(conflict,'Comparable sources report different values. Resolve the discrepancy before publishing.')
  const suffix=calc.unit?(['%','$','€','£','₹'].includes(calc.unit)?'':' ')+calc.unit:''
- let explanation=ok?'The evidence agrees at the precision reported.':'The source gives '+calc.rounded+suffix+' at the reported precision.'
- let correction
+ const formatted=['$','€','£','₹'].includes(suffix)?suffix+calc.rounded:calc.rounded+suffix
+ let explanation=ok?'The evidence agrees at the precision reported.':'The source gives '+formatted+' at the reported precision.'
+ let correction:string|undefined
  if(!ok&&target){
  const delta=new Decimal(target.n).minus(calc.result)
- if(calc.unit==='%')explanation='The report '+(delta.gt(0)?'overstates':'understates')+' the figure by '+delta.abs().toDecimalPlaces(4)+' percentage points.'
+ if(calc.unit==='%'&&delta.abs().gte(0.0001))explanation='The report '+(delta.gt(0)?'overstates':'understates')+' the figure by '+delta.abs().toDecimalPlaces(4)+' percentage points.'
  const fixed=target.raw.replace(/[+−-]?[\d,]+(?:\.\d+)?/,calc.rounded)
  correction=claim.text.slice(0,target.index)+fixed+claim.text.slice(target.index+target.raw.length)
  }
