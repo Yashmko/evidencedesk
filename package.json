@@ -1,0 +1,45 @@
+{
+  "name": "evidencedesk",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@fastify/static": "11.0.0",
+    "@fontsource-variable/inter": "6.0.1",
+    "@fontsource-variable/newsreader": "6.0.2",
+    "@fontsource/ibm-plex-mono": "6.0.1",
+    "@future-agi/agent-learning-kit": "0.4.1",
+    "@future-agi/omega-core": "1.17.0",
+    "@future-agi/omega-sdk": "1.17.0",
+    "@opentelemetry/api": "1.9.1",
+    "@traceai/fi-core": "1.4.2",
+    "csv-parse": "7.0.3",
+    "decimal.js": "10.6.0",
+    "fastify": "5.12.10",
+    "lucide-react": "1.96.0",
+    "pdfjs-dist": "6.5.438",
+    "pdfkit": "0.21.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "engines": {
+    "node": ">=24.12"
+  },
+  "private": true,
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@types/node": "24.19.5",
+    "@types/pdfkit": "0.17.7",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}
