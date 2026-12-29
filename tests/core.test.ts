@@ -34,3 +34,7 @@ test('draft and independent replay', async()=>{
  data.findings[0].calculation.result='10'
  assert.throws(()=>check(data))
 })
+test('year-like parcel counts remain claims',async()=>{
+ const st=extract(await file('a.txt','Depot2 received 1929 parcels. Depot11 received 2044 parcels.'))
+ assert.deepEqual(st.map(c=>c.values[0].n),['1929','2044'])
+})

@@ -3,7 +3,19 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "npm run build && npm start",
+    "build": "vite build",
+    "start": "node scripts/start.ts",
+    "server": "node src/server.ts",
+    "worker": "node src/worker.ts",
+    "test": "node --test --test-isolation=none tests/*.test.ts",
+    "test:recovery": "node scripts/recovery.ts",
+    "test:e2e": "node scripts/browser.ts",
+    "evaluate": "node benchmarks/run.ts",
+    "check": "node scripts/check.ts",
+    "typecheck": "tsc",
+    "lint": "biome lint src web scripts tests benchmarks/*.ts",
+    "format": "prettier --write \"src/**/*.ts\" \"web/**/*.{tsx,css}\" \"scripts/*.ts\" \"tests/*.ts\" \"benchmarks/*.ts\" index.html"
   },
   "license": "MIT",
   "type": "module",

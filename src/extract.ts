@@ -12,7 +12,8 @@ export function statement(text:string,page=1,start=0,force=false):Statement{
  const masked=text.replace(/\[\d+\]/g,x=>' '.repeat(x.length)).replace(/(\d)\s*[-–—]\s*(?=\d)/g,x=>x[0]+' '.repeat(x.length-1))
  const rest=masked.replace(num,(whole,prefix,n,suffix,index)=>{
  const raw=whole.trim()
- if(!force&&!prefix&&!suffix&&year.test(n))years.push(n)
+ const prior=masked.slice(0,index+whole.indexOf(raw)).trim()
+ if(!force&&!prefix&&!suffix&&year.test(n)&&(!prior||/\b(in|for|during|year|by|since|from|between|to|of|and|as of|fy)$/i.test(prior)||/^[,:(]/.test(masked.slice(index+whole.length))))years.push(n)
  else values.push({raw,n:n.replaceAll(',','').replace('−','-'),unit:unit(prefix||suffix||''),index:index+whole.indexOf(raw)})
  return ' '
  })
@@ -63,6 +64,7 @@ export function passages(docs:Source[]):Passage[]{
  const keys=cols.filter(k=>/^(before|after|value|start|end|baseline|final|low|high|min|max|numerator|denominator|amount|count|initial)$/.test(k))
  const ctx=cols.filter(k=>!keys.includes(k)&&k!=='unit').map(k=>fields[k]).join(' ')
  const st=statement(ctx,1,start)
+ if(fields.year)st.years=[fields.year]
  if(!keys.length){
  const numeric=cols.filter(k=>!['year','period'].includes(k)&&/^[$£€+-]?\d/.test(fields[k]))
  if(numeric.length===1){keys.push(numeric[0]);st.terms=statement(ctx+' '+numeric[0].replaceAll('_',' ')).terms}
