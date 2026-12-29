@@ -1,0 +1,1 @@
+Response latency decreased by 25%.
