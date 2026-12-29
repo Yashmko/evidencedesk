@@ -1,0 +1,160 @@
+[
+  {
+    "text": "In 2015, Canal served 24 clients.",
+    "verdict": "SUPPORTED",
+    "kind": "count",
+    "refs": [
+      "Canal served 24 clients in 2015."
+    ],
+    "num": "24"
+  },
+  {
+    "text": "Canal yield was 25%.",
+    "verdict": "CONTRADICTED",
+    "kind": "percentage",
+    "refs": [
+      "Canal yield was 27%."
+    ],
+    "num": "27",
+    "fix": "Canal yield was 27%."
+  },
+  {
+    "text": "Canal revenue was $24,000.",
+    "verdict": "SUPPORTED",
+    "kind": "currency",
+    "refs": [
+      "Canal revenue was $24,000."
+    ],
+    "num": "24000"
+  },
+  {
+    "text": "In 2015, Canal recorded 24 incidents.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "wrong year",
+    "refs": [
+      "Canal recorded 24 incidents in 2014."
+    ]
+  },
+  {
+    "text": "Canal employees logged 24 hours.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "population",
+    "refs": [
+      "Canal visitors logged 24 hours."
+    ]
+  },
+  {
+    "text": "Canal payroll was $24.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "absent",
+    "refs": []
+  },
+  {
+    "text": "Canal mass was 24 kg.",
+    "verdict": "NEEDS HUMAN REVIEW",
+    "kind": "unit",
+    "refs": [
+      "Canal mass was 24 km."
+    ]
+  },
+  {
+    "text": "Canal dispatch latency decreased by 15%.",
+    "verdict": "CONTRADICTED",
+    "kind": "relative",
+    "refs": [
+      "Canal dispatch latency,120,96,ms"
+    ],
+    "num": "20",
+    "fix": "Canal dispatch latency decreased by 20%."
+  },
+  {
+    "text": "Canal adoption increased by 4 percentage points.",
+    "verdict": "SUPPORTED",
+    "kind": "points",
+    "refs": [
+      "Canal adoption,25,29,%"
+    ],
+    "num": "4"
+  },
+  {
+    "text": "Canal losses increased by 50%.",
+    "verdict": "NEEDS HUMAN REVIEW",
+    "kind": "zero",
+    "refs": [
+      "Canal losses,0,24,"
+    ]
+  },
+  {
+    "text": "Canal inventory was 24 units.",
+    "verdict": "CONFLICTING EVIDENCE",
+    "kind": "versions",
+    "refs": [
+      "Canal inventory was 24 units.",
+      "Canal inventory was 28 units."
+    ]
+  },
+  {
+    "text": "Canal load was 24.2 kg.",
+    "verdict": "SUPPORTED",
+    "kind": "rounding",
+    "refs": [
+      "Canal load was 24.24 kg."
+    ],
+    "num": "24.2"
+  },
+  {
+    "text": "Canal distance was 24 km.",
+    "verdict": "CONTRADICTED",
+    "kind": "conversion",
+    "refs": [
+      "Canal distance was 25000 m."
+    ],
+    "num": "25",
+    "fix": "Canal distance was 25 km."
+  },
+  {
+    "text": "Canal capacity was 24 beds.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "unrelated",
+    "refs": [
+      "Canal vacancies were 24 beds."
+    ]
+  },
+  {
+    "text": "Canal temperature was -24 °C.",
+    "verdict": "SUPPORTED",
+    "kind": "signed",
+    "refs": [
+      "Canal temperature was -24 °C."
+    ],
+    "num": "-24"
+  },
+  {
+    "text": "Canal output ratio was 3:1.",
+    "verdict": "SUPPORTED",
+    "kind": "ratio",
+    "refs": [
+      "Canal output ratio was 72:24."
+    ],
+    "num": "3"
+  },
+  {
+    "text": "Canal repairs cost $24.",
+    "verdict": "SUPPORTED",
+    "kind": "paraphrase",
+    "refs": [
+      "Repair expenses at Canal were $24."
+    ],
+    "num": "24"
+  },
+  {
+    "text": "Canal stock rose by 12%.",
+    "verdict": "CONTRADICTED",
+    "kind": "prose pair",
+    "refs": [
+      "Canal stock rose from 240 to 264."
+    ],
+    "num": "10",
+    "fix": "Canal stock rose by 10%."
+  }
+]

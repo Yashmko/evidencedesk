@@ -1,0 +1,4 @@
+metric,before,after,unit
+Harbor dispatch latency,135,108,ms
+Harbor adoption,26,30,%
+Harbor losses,0,27,

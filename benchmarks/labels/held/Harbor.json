@@ -1,0 +1,160 @@
+[
+  {
+    "text": "In 2016, Harbor served 27 clients.",
+    "verdict": "SUPPORTED",
+    "kind": "count",
+    "refs": [
+      "Harbor served 27 clients in 2016."
+    ],
+    "num": "27"
+  },
+  {
+    "text": "Harbor yield was 26%.",
+    "verdict": "CONTRADICTED",
+    "kind": "percentage",
+    "refs": [
+      "Harbor yield was 28%."
+    ],
+    "num": "28",
+    "fix": "Harbor yield was 28%."
+  },
+  {
+    "text": "Harbor revenue was $27,000.",
+    "verdict": "SUPPORTED",
+    "kind": "currency",
+    "refs": [
+      "Harbor revenue was $27,000."
+    ],
+    "num": "27000"
+  },
+  {
+    "text": "In 2016, Harbor recorded 27 incidents.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "wrong year",
+    "refs": [
+      "Harbor recorded 27 incidents in 2015."
+    ]
+  },
+  {
+    "text": "Harbor employees logged 27 hours.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "population",
+    "refs": [
+      "Harbor visitors logged 27 hours."
+    ]
+  },
+  {
+    "text": "Harbor payroll was $27.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "absent",
+    "refs": []
+  },
+  {
+    "text": "Harbor mass was 27 kg.",
+    "verdict": "NEEDS HUMAN REVIEW",
+    "kind": "unit",
+    "refs": [
+      "Harbor mass was 27 km."
+    ]
+  },
+  {
+    "text": "Harbor dispatch latency decreased by 15%.",
+    "verdict": "CONTRADICTED",
+    "kind": "relative",
+    "refs": [
+      "Harbor dispatch latency,135,108,ms"
+    ],
+    "num": "20",
+    "fix": "Harbor dispatch latency decreased by 20%."
+  },
+  {
+    "text": "Harbor adoption increased by 4 percentage points.",
+    "verdict": "SUPPORTED",
+    "kind": "points",
+    "refs": [
+      "Harbor adoption,26,30,%"
+    ],
+    "num": "4"
+  },
+  {
+    "text": "Harbor losses increased by 50%.",
+    "verdict": "NEEDS HUMAN REVIEW",
+    "kind": "zero",
+    "refs": [
+      "Harbor losses,0,27,"
+    ]
+  },
+  {
+    "text": "Harbor inventory was 27 units.",
+    "verdict": "CONFLICTING EVIDENCE",
+    "kind": "versions",
+    "refs": [
+      "Harbor inventory was 27 units.",
+      "Harbor inventory was 31 units."
+    ]
+  },
+  {
+    "text": "Harbor load was 27.2 kg.",
+    "verdict": "SUPPORTED",
+    "kind": "rounding",
+    "refs": [
+      "Harbor load was 27.24 kg."
+    ],
+    "num": "27.2"
+  },
+  {
+    "text": "Harbor distance was 27 km.",
+    "verdict": "CONTRADICTED",
+    "kind": "conversion",
+    "refs": [
+      "Harbor distance was 28000 m."
+    ],
+    "num": "28",
+    "fix": "Harbor distance was 28 km."
+  },
+  {
+    "text": "Harbor capacity was 27 beds.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "unrelated",
+    "refs": [
+      "Harbor vacancies were 27 beds."
+    ]
+  },
+  {
+    "text": "Harbor temperature was -27 °C.",
+    "verdict": "SUPPORTED",
+    "kind": "signed",
+    "refs": [
+      "Harbor temperature was -27 °C."
+    ],
+    "num": "-27"
+  },
+  {
+    "text": "Harbor output ratio was 3:1.",
+    "verdict": "SUPPORTED",
+    "kind": "ratio",
+    "refs": [
+      "Harbor output ratio was 81:27."
+    ],
+    "num": "3"
+  },
+  {
+    "text": "Harbor repairs cost $27.",
+    "verdict": "SUPPORTED",
+    "kind": "paraphrase",
+    "refs": [
+      "Repair expenses at Harbor were $27."
+    ],
+    "num": "27"
+  },
+  {
+    "text": "Harbor stock rose by 12%.",
+    "verdict": "CONTRADICTED",
+    "kind": "prose pair",
+    "refs": [
+      "Harbor stock rose from 270 to 297."
+    ],
+    "num": "10",
+    "fix": "Harbor stock rose by 10%."
+  }
+]

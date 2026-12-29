@@ -1,0 +1,141 @@
+[
+  {
+    "text": "In 2011, Ferry served 12 clients.",
+    "verdict": "SUPPORTED",
+    "kind": "count",
+    "refs": [
+      "Ferry served 12 clients in 2011."
+    ],
+    "num": "12"
+  },
+  {
+    "text": "Ferry yield was 21%.",
+    "verdict": "CONTRADICTED",
+    "kind": "percentage",
+    "refs": [
+      "Ferry yield was 23%."
+    ],
+    "num": "23",
+    "fix": "Ferry yield was 23%."
+  },
+  {
+    "text": "Ferry revenue was $12,000.",
+    "verdict": "SUPPORTED",
+    "kind": "currency",
+    "refs": [
+      "Ferry revenue was $12,000."
+    ],
+    "num": "12000"
+  },
+  {
+    "text": "In 2011, Ferry recorded 12 incidents.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "wrong year",
+    "refs": [
+      "Ferry recorded 12 incidents in 2010."
+    ]
+  },
+  {
+    "text": "Ferry employees logged 12 hours.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "population",
+    "refs": [
+      "Ferry visitors logged 12 hours."
+    ]
+  },
+  {
+    "text": "Ferry payroll was $12.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "absent",
+    "refs": []
+  },
+  {
+    "text": "Ferry mass was 12 kg.",
+    "verdict": "NEEDS HUMAN REVIEW",
+    "kind": "unit",
+    "refs": [
+      "Ferry mass was 12 km."
+    ]
+  },
+  {
+    "text": "Ferry dispatch latency decreased by 15%.",
+    "verdict": "CONTRADICTED",
+    "kind": "relative",
+    "refs": [
+      "Ferry dispatch latency,60,48,ms"
+    ],
+    "num": "20",
+    "fix": "Ferry dispatch latency decreased by 20%."
+  },
+  {
+    "text": "Ferry adoption increased by 4 percentage points.",
+    "verdict": "SUPPORTED",
+    "kind": "points",
+    "refs": [
+      "Ferry adoption,21,25,%"
+    ],
+    "num": "4"
+  },
+  {
+    "text": "Ferry losses increased by 50%.",
+    "verdict": "NEEDS HUMAN REVIEW",
+    "kind": "zero",
+    "refs": [
+      "Ferry losses,0,12,"
+    ]
+  },
+  {
+    "text": "Ferry inventory was 12 units.",
+    "verdict": "CONFLICTING EVIDENCE",
+    "kind": "versions",
+    "refs": [
+      "Ferry inventory was 12 units.",
+      "Ferry inventory was 16 units."
+    ]
+  },
+  {
+    "text": "Ferry load was 12.2 kg.",
+    "verdict": "SUPPORTED",
+    "kind": "rounding",
+    "refs": [
+      "Ferry load was 12.24 kg."
+    ],
+    "num": "12.2"
+  },
+  {
+    "text": "Ferry distance was 12 km.",
+    "verdict": "CONTRADICTED",
+    "kind": "conversion",
+    "refs": [
+      "Ferry distance was 13000 m."
+    ],
+    "num": "13",
+    "fix": "Ferry distance was 13 km."
+  },
+  {
+    "text": "Ferry capacity was 12 beds.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "unrelated",
+    "refs": [
+      "Ferry vacancies were 12 beds."
+    ]
+  },
+  {
+    "text": "Ferry temperature was -12 °C.",
+    "verdict": "SUPPORTED",
+    "kind": "signed",
+    "refs": [
+      "Ferry temperature was -12 °C."
+    ],
+    "num": "-12"
+  },
+  {
+    "text": "Ferry output ratio was 3:1.",
+    "verdict": "SUPPORTED",
+    "kind": "ratio",
+    "refs": [
+      "Ferry output ratio was 36:12."
+    ],
+    "num": "3"
+  }
+]

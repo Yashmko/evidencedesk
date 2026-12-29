@@ -1,0 +1,160 @@
+[
+  {
+    "text": "In 2021, Island served 42 clients.",
+    "verdict": "SUPPORTED",
+    "kind": "count",
+    "refs": [
+      "Island served 42 clients in 2021."
+    ],
+    "num": "42"
+  },
+  {
+    "text": "Island yield was 31%.",
+    "verdict": "CONTRADICTED",
+    "kind": "percentage",
+    "refs": [
+      "Island yield was 33%."
+    ],
+    "num": "33",
+    "fix": "Island yield was 33%."
+  },
+  {
+    "text": "Island revenue was $42,000.",
+    "verdict": "SUPPORTED",
+    "kind": "currency",
+    "refs": [
+      "Island revenue was $42,000."
+    ],
+    "num": "42000"
+  },
+  {
+    "text": "In 2021, Island recorded 42 incidents.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "wrong year",
+    "refs": [
+      "Island recorded 42 incidents in 2020."
+    ]
+  },
+  {
+    "text": "Island employees logged 42 hours.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "population",
+    "refs": [
+      "Island visitors logged 42 hours."
+    ]
+  },
+  {
+    "text": "Island payroll was $42.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "absent",
+    "refs": []
+  },
+  {
+    "text": "Island mass was 42 kg.",
+    "verdict": "NEEDS HUMAN REVIEW",
+    "kind": "unit",
+    "refs": [
+      "Island mass was 42 km."
+    ]
+  },
+  {
+    "text": "Island dispatch latency decreased by 15%.",
+    "verdict": "CONTRADICTED",
+    "kind": "relative",
+    "refs": [
+      "Island dispatch latency,210,168,ms"
+    ],
+    "num": "20",
+    "fix": "Island dispatch latency decreased by 20%."
+  },
+  {
+    "text": "Island adoption increased by 4 percentage points.",
+    "verdict": "SUPPORTED",
+    "kind": "points",
+    "refs": [
+      "Island adoption,31,35,%"
+    ],
+    "num": "4"
+  },
+  {
+    "text": "Island losses increased by 50%.",
+    "verdict": "NEEDS HUMAN REVIEW",
+    "kind": "zero",
+    "refs": [
+      "Island losses,0,42,"
+    ]
+  },
+  {
+    "text": "Island inventory was 42 units.",
+    "verdict": "CONFLICTING EVIDENCE",
+    "kind": "versions",
+    "refs": [
+      "Island inventory was 42 units.",
+      "Island inventory was 46 units."
+    ]
+  },
+  {
+    "text": "Island load was 42.2 kg.",
+    "verdict": "SUPPORTED",
+    "kind": "rounding",
+    "refs": [
+      "Island load was 42.24 kg."
+    ],
+    "num": "42.2"
+  },
+  {
+    "text": "Island distance was 42 km.",
+    "verdict": "CONTRADICTED",
+    "kind": "conversion",
+    "refs": [
+      "Island distance was 43000 m."
+    ],
+    "num": "43",
+    "fix": "Island distance was 43 km."
+  },
+  {
+    "text": "Island capacity was 42 beds.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "unrelated",
+    "refs": [
+      "Island vacancies were 42 beds."
+    ]
+  },
+  {
+    "text": "Island temperature was -42 °C.",
+    "verdict": "SUPPORTED",
+    "kind": "signed",
+    "refs": [
+      "Island temperature was -42 °C."
+    ],
+    "num": "-42"
+  },
+  {
+    "text": "Island output ratio was 3:1.",
+    "verdict": "SUPPORTED",
+    "kind": "ratio",
+    "refs": [
+      "Island output ratio was 126:42."
+    ],
+    "num": "3"
+  },
+  {
+    "text": "Island repairs cost $42.",
+    "verdict": "SUPPORTED",
+    "kind": "paraphrase",
+    "refs": [
+      "Repair expenses at Island were $42."
+    ],
+    "num": "42"
+  },
+  {
+    "text": "Island stock rose by 12%.",
+    "verdict": "CONTRADICTED",
+    "kind": "prose pair",
+    "refs": [
+      "Island stock rose from 420 to 462."
+    ],
+    "num": "10",
+    "fix": "Island stock rose by 10%."
+  }
+]

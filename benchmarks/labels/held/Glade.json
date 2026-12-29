@@ -1,0 +1,160 @@
+[
+  {
+    "text": "In 2014, Glade served 21 clients.",
+    "verdict": "SUPPORTED",
+    "kind": "count",
+    "refs": [
+      "Glade served 21 clients in 2014."
+    ],
+    "num": "21"
+  },
+  {
+    "text": "Glade yield was 24%.",
+    "verdict": "CONTRADICTED",
+    "kind": "percentage",
+    "refs": [
+      "Glade yield was 26%."
+    ],
+    "num": "26",
+    "fix": "Glade yield was 26%."
+  },
+  {
+    "text": "Glade revenue was $21,000.",
+    "verdict": "SUPPORTED",
+    "kind": "currency",
+    "refs": [
+      "Glade revenue was $21,000."
+    ],
+    "num": "21000"
+  },
+  {
+    "text": "In 2014, Glade recorded 21 incidents.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "wrong year",
+    "refs": [
+      "Glade recorded 21 incidents in 2013."
+    ]
+  },
+  {
+    "text": "Glade employees logged 21 hours.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "population",
+    "refs": [
+      "Glade visitors logged 21 hours."
+    ]
+  },
+  {
+    "text": "Glade payroll was $21.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "absent",
+    "refs": []
+  },
+  {
+    "text": "Glade mass was 21 kg.",
+    "verdict": "NEEDS HUMAN REVIEW",
+    "kind": "unit",
+    "refs": [
+      "Glade mass was 21 km."
+    ]
+  },
+  {
+    "text": "Glade dispatch latency decreased by 15%.",
+    "verdict": "CONTRADICTED",
+    "kind": "relative",
+    "refs": [
+      "Glade dispatch latency,105,84,ms"
+    ],
+    "num": "20",
+    "fix": "Glade dispatch latency decreased by 20%."
+  },
+  {
+    "text": "Glade adoption increased by 4 percentage points.",
+    "verdict": "SUPPORTED",
+    "kind": "points",
+    "refs": [
+      "Glade adoption,24,28,%"
+    ],
+    "num": "4"
+  },
+  {
+    "text": "Glade losses increased by 50%.",
+    "verdict": "NEEDS HUMAN REVIEW",
+    "kind": "zero",
+    "refs": [
+      "Glade losses,0,21,"
+    ]
+  },
+  {
+    "text": "Glade inventory was 21 units.",
+    "verdict": "CONFLICTING EVIDENCE",
+    "kind": "versions",
+    "refs": [
+      "Glade inventory was 21 units.",
+      "Glade inventory was 25 units."
+    ]
+  },
+  {
+    "text": "Glade load was 21.2 kg.",
+    "verdict": "SUPPORTED",
+    "kind": "rounding",
+    "refs": [
+      "Glade load was 21.24 kg."
+    ],
+    "num": "21.2"
+  },
+  {
+    "text": "Glade distance was 21 km.",
+    "verdict": "CONTRADICTED",
+    "kind": "conversion",
+    "refs": [
+      "Glade distance was 22000 m."
+    ],
+    "num": "22",
+    "fix": "Glade distance was 22 km."
+  },
+  {
+    "text": "Glade capacity was 21 beds.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "unrelated",
+    "refs": [
+      "Glade vacancies were 21 beds."
+    ]
+  },
+  {
+    "text": "Glade temperature was -21 °C.",
+    "verdict": "SUPPORTED",
+    "kind": "signed",
+    "refs": [
+      "Glade temperature was -21 °C."
+    ],
+    "num": "-21"
+  },
+  {
+    "text": "Glade output ratio was 3:1.",
+    "verdict": "SUPPORTED",
+    "kind": "ratio",
+    "refs": [
+      "Glade output ratio was 63:21."
+    ],
+    "num": "3"
+  },
+  {
+    "text": "Glade repairs cost $21.",
+    "verdict": "SUPPORTED",
+    "kind": "paraphrase",
+    "refs": [
+      "Repair expenses at Glade were $21."
+    ],
+    "num": "21"
+  },
+  {
+    "text": "Glade stock rose by 12%.",
+    "verdict": "CONTRADICTED",
+    "kind": "prose pair",
+    "refs": [
+      "Glade stock rose from 210 to 231."
+    ],
+    "num": "10",
+    "fix": "Glade stock rose by 10%."
+  }
+]

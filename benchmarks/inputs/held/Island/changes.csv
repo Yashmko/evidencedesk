@@ -1,0 +1,4 @@
+metric,before,after,unit
+Island dispatch latency,210,168,ms
+Island adoption,31,35,%
+Island losses,0,42,

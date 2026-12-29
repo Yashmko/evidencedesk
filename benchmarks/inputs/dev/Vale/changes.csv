@@ -1,0 +1,4 @@
+metric,before,after,unit
+Vale dispatch latency,75,60,ms
+Vale adoption,22,26,%
+Vale losses,0,15,

@@ -1,0 +1,160 @@
+[
+  {
+    "text": "In 2018, Canyon served 33 clients.",
+    "verdict": "SUPPORTED",
+    "kind": "count",
+    "refs": [
+      "Canyon served 33 clients in 2018."
+    ],
+    "num": "33"
+  },
+  {
+    "text": "Canyon yield was 28%.",
+    "verdict": "CONTRADICTED",
+    "kind": "percentage",
+    "refs": [
+      "Canyon yield was 30%."
+    ],
+    "num": "30",
+    "fix": "Canyon yield was 30%."
+  },
+  {
+    "text": "Canyon revenue was $33,000.",
+    "verdict": "SUPPORTED",
+    "kind": "currency",
+    "refs": [
+      "Canyon revenue was $33,000."
+    ],
+    "num": "33000"
+  },
+  {
+    "text": "In 2018, Canyon recorded 33 incidents.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "wrong year",
+    "refs": [
+      "Canyon recorded 33 incidents in 2017."
+    ]
+  },
+  {
+    "text": "Canyon employees logged 33 hours.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "population",
+    "refs": [
+      "Canyon visitors logged 33 hours."
+    ]
+  },
+  {
+    "text": "Canyon payroll was $33.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "absent",
+    "refs": []
+  },
+  {
+    "text": "Canyon mass was 33 kg.",
+    "verdict": "NEEDS HUMAN REVIEW",
+    "kind": "unit",
+    "refs": [
+      "Canyon mass was 33 km."
+    ]
+  },
+  {
+    "text": "Canyon dispatch latency decreased by 15%.",
+    "verdict": "CONTRADICTED",
+    "kind": "relative",
+    "refs": [
+      "Canyon dispatch latency,165,132,ms"
+    ],
+    "num": "20",
+    "fix": "Canyon dispatch latency decreased by 20%."
+  },
+  {
+    "text": "Canyon adoption increased by 4 percentage points.",
+    "verdict": "SUPPORTED",
+    "kind": "points",
+    "refs": [
+      "Canyon adoption,28,32,%"
+    ],
+    "num": "4"
+  },
+  {
+    "text": "Canyon losses increased by 50%.",
+    "verdict": "NEEDS HUMAN REVIEW",
+    "kind": "zero",
+    "refs": [
+      "Canyon losses,0,33,"
+    ]
+  },
+  {
+    "text": "Canyon inventory was 33 units.",
+    "verdict": "CONFLICTING EVIDENCE",
+    "kind": "versions",
+    "refs": [
+      "Canyon inventory was 33 units.",
+      "Canyon inventory was 37 units."
+    ]
+  },
+  {
+    "text": "Canyon load was 33.2 kg.",
+    "verdict": "SUPPORTED",
+    "kind": "rounding",
+    "refs": [
+      "Canyon load was 33.24 kg."
+    ],
+    "num": "33.2"
+  },
+  {
+    "text": "Canyon distance was 33 km.",
+    "verdict": "CONTRADICTED",
+    "kind": "conversion",
+    "refs": [
+      "Canyon distance was 34000 m."
+    ],
+    "num": "34",
+    "fix": "Canyon distance was 34 km."
+  },
+  {
+    "text": "Canyon capacity was 33 beds.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "unrelated",
+    "refs": [
+      "Canyon vacancies were 33 beds."
+    ]
+  },
+  {
+    "text": "Canyon temperature was -33 °C.",
+    "verdict": "SUPPORTED",
+    "kind": "signed",
+    "refs": [
+      "Canyon temperature was -33 °C."
+    ],
+    "num": "-33"
+  },
+  {
+    "text": "Canyon output ratio was 3:1.",
+    "verdict": "SUPPORTED",
+    "kind": "ratio",
+    "refs": [
+      "Canyon output ratio was 99:33."
+    ],
+    "num": "3"
+  },
+  {
+    "text": "Canyon repairs cost $33.",
+    "verdict": "SUPPORTED",
+    "kind": "paraphrase",
+    "refs": [
+      "Repair expenses at Canyon were $33."
+    ],
+    "num": "33"
+  },
+  {
+    "text": "Canyon stock rose by 12%.",
+    "verdict": "CONTRADICTED",
+    "kind": "prose pair",
+    "refs": [
+      "Canyon stock rose from 330 to 363."
+    ],
+    "num": "10",
+    "fix": "Canyon stock rose by 10%."
+  }
+]

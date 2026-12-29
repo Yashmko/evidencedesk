@@ -1,0 +1,141 @@
+[
+  {
+    "text": "In 2012, Vale served 15 clients.",
+    "verdict": "SUPPORTED",
+    "kind": "count",
+    "refs": [
+      "Vale served 15 clients in 2012."
+    ],
+    "num": "15"
+  },
+  {
+    "text": "Vale yield was 22%.",
+    "verdict": "CONTRADICTED",
+    "kind": "percentage",
+    "refs": [
+      "Vale yield was 24%."
+    ],
+    "num": "24",
+    "fix": "Vale yield was 24%."
+  },
+  {
+    "text": "Vale revenue was $15,000.",
+    "verdict": "SUPPORTED",
+    "kind": "currency",
+    "refs": [
+      "Vale revenue was $15,000."
+    ],
+    "num": "15000"
+  },
+  {
+    "text": "In 2012, Vale recorded 15 incidents.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "wrong year",
+    "refs": [
+      "Vale recorded 15 incidents in 2011."
+    ]
+  },
+  {
+    "text": "Vale employees logged 15 hours.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "population",
+    "refs": [
+      "Vale visitors logged 15 hours."
+    ]
+  },
+  {
+    "text": "Vale payroll was $15.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "absent",
+    "refs": []
+  },
+  {
+    "text": "Vale mass was 15 kg.",
+    "verdict": "NEEDS HUMAN REVIEW",
+    "kind": "unit",
+    "refs": [
+      "Vale mass was 15 km."
+    ]
+  },
+  {
+    "text": "Vale dispatch latency decreased by 15%.",
+    "verdict": "CONTRADICTED",
+    "kind": "relative",
+    "refs": [
+      "Vale dispatch latency,75,60,ms"
+    ],
+    "num": "20",
+    "fix": "Vale dispatch latency decreased by 20%."
+  },
+  {
+    "text": "Vale adoption increased by 4 percentage points.",
+    "verdict": "SUPPORTED",
+    "kind": "points",
+    "refs": [
+      "Vale adoption,22,26,%"
+    ],
+    "num": "4"
+  },
+  {
+    "text": "Vale losses increased by 50%.",
+    "verdict": "NEEDS HUMAN REVIEW",
+    "kind": "zero",
+    "refs": [
+      "Vale losses,0,15,"
+    ]
+  },
+  {
+    "text": "Vale inventory was 15 units.",
+    "verdict": "CONFLICTING EVIDENCE",
+    "kind": "versions",
+    "refs": [
+      "Vale inventory was 15 units.",
+      "Vale inventory was 19 units."
+    ]
+  },
+  {
+    "text": "Vale load was 15.2 kg.",
+    "verdict": "SUPPORTED",
+    "kind": "rounding",
+    "refs": [
+      "Vale load was 15.24 kg."
+    ],
+    "num": "15.2"
+  },
+  {
+    "text": "Vale distance was 15 km.",
+    "verdict": "CONTRADICTED",
+    "kind": "conversion",
+    "refs": [
+      "Vale distance was 16000 m."
+    ],
+    "num": "16",
+    "fix": "Vale distance was 16 km."
+  },
+  {
+    "text": "Vale capacity was 15 beds.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "unrelated",
+    "refs": [
+      "Vale vacancies were 15 beds."
+    ]
+  },
+  {
+    "text": "Vale temperature was -15 °C.",
+    "verdict": "SUPPORTED",
+    "kind": "signed",
+    "refs": [
+      "Vale temperature was -15 °C."
+    ],
+    "num": "-15"
+  },
+  {
+    "text": "Vale output ratio was 3:1.",
+    "verdict": "SUPPORTED",
+    "kind": "ratio",
+    "refs": [
+      "Vale output ratio was 45:15."
+    ],
+    "num": "3"
+  }
+]

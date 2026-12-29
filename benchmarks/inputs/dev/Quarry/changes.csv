@@ -1,0 +1,4 @@
+metric,before,after,unit
+Quarry dispatch latency,90,72,ms
+Quarry adoption,23,27,%
+Quarry losses,0,18,

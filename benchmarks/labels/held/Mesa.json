@@ -1,0 +1,160 @@
+[
+  {
+    "text": "In 2017, Mesa served 30 clients.",
+    "verdict": "SUPPORTED",
+    "kind": "count",
+    "refs": [
+      "Mesa served 30 clients in 2017."
+    ],
+    "num": "30"
+  },
+  {
+    "text": "Mesa yield was 27%.",
+    "verdict": "CONTRADICTED",
+    "kind": "percentage",
+    "refs": [
+      "Mesa yield was 29%."
+    ],
+    "num": "29",
+    "fix": "Mesa yield was 29%."
+  },
+  {
+    "text": "Mesa revenue was $30,000.",
+    "verdict": "SUPPORTED",
+    "kind": "currency",
+    "refs": [
+      "Mesa revenue was $30,000."
+    ],
+    "num": "30000"
+  },
+  {
+    "text": "In 2017, Mesa recorded 30 incidents.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "wrong year",
+    "refs": [
+      "Mesa recorded 30 incidents in 2016."
+    ]
+  },
+  {
+    "text": "Mesa employees logged 30 hours.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "population",
+    "refs": [
+      "Mesa visitors logged 30 hours."
+    ]
+  },
+  {
+    "text": "Mesa payroll was $30.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "absent",
+    "refs": []
+  },
+  {
+    "text": "Mesa mass was 30 kg.",
+    "verdict": "NEEDS HUMAN REVIEW",
+    "kind": "unit",
+    "refs": [
+      "Mesa mass was 30 km."
+    ]
+  },
+  {
+    "text": "Mesa dispatch latency decreased by 15%.",
+    "verdict": "CONTRADICTED",
+    "kind": "relative",
+    "refs": [
+      "Mesa dispatch latency,150,120,ms"
+    ],
+    "num": "20",
+    "fix": "Mesa dispatch latency decreased by 20%."
+  },
+  {
+    "text": "Mesa adoption increased by 4 percentage points.",
+    "verdict": "SUPPORTED",
+    "kind": "points",
+    "refs": [
+      "Mesa adoption,27,31,%"
+    ],
+    "num": "4"
+  },
+  {
+    "text": "Mesa losses increased by 50%.",
+    "verdict": "NEEDS HUMAN REVIEW",
+    "kind": "zero",
+    "refs": [
+      "Mesa losses,0,30,"
+    ]
+  },
+  {
+    "text": "Mesa inventory was 30 units.",
+    "verdict": "CONFLICTING EVIDENCE",
+    "kind": "versions",
+    "refs": [
+      "Mesa inventory was 30 units.",
+      "Mesa inventory was 34 units."
+    ]
+  },
+  {
+    "text": "Mesa load was 30.2 kg.",
+    "verdict": "SUPPORTED",
+    "kind": "rounding",
+    "refs": [
+      "Mesa load was 30.24 kg."
+    ],
+    "num": "30.2"
+  },
+  {
+    "text": "Mesa distance was 30 km.",
+    "verdict": "CONTRADICTED",
+    "kind": "conversion",
+    "refs": [
+      "Mesa distance was 31000 m."
+    ],
+    "num": "31",
+    "fix": "Mesa distance was 31 km."
+  },
+  {
+    "text": "Mesa capacity was 30 beds.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "unrelated",
+    "refs": [
+      "Mesa vacancies were 30 beds."
+    ]
+  },
+  {
+    "text": "Mesa temperature was -30 °C.",
+    "verdict": "SUPPORTED",
+    "kind": "signed",
+    "refs": [
+      "Mesa temperature was -30 °C."
+    ],
+    "num": "-30"
+  },
+  {
+    "text": "Mesa output ratio was 3:1.",
+    "verdict": "SUPPORTED",
+    "kind": "ratio",
+    "refs": [
+      "Mesa output ratio was 90:30."
+    ],
+    "num": "3"
+  },
+  {
+    "text": "Mesa repairs cost $30.",
+    "verdict": "SUPPORTED",
+    "kind": "paraphrase",
+    "refs": [
+      "Repair expenses at Mesa were $30."
+    ],
+    "num": "30"
+  },
+  {
+    "text": "Mesa stock rose by 12%.",
+    "verdict": "CONTRADICTED",
+    "kind": "prose pair",
+    "refs": [
+      "Mesa stock rose from 300 to 330."
+    ],
+    "num": "10",
+    "fix": "Mesa stock rose by 10%."
+  }
+]

@@ -1,0 +1,160 @@
+[
+  {
+    "text": "In 2020, Grove served 39 clients.",
+    "verdict": "SUPPORTED",
+    "kind": "count",
+    "refs": [
+      "Grove served 39 clients in 2020."
+    ],
+    "num": "39"
+  },
+  {
+    "text": "Grove yield was 30%.",
+    "verdict": "CONTRADICTED",
+    "kind": "percentage",
+    "refs": [
+      "Grove yield was 32%."
+    ],
+    "num": "32",
+    "fix": "Grove yield was 32%."
+  },
+  {
+    "text": "Grove revenue was $39,000.",
+    "verdict": "SUPPORTED",
+    "kind": "currency",
+    "refs": [
+      "Grove revenue was $39,000."
+    ],
+    "num": "39000"
+  },
+  {
+    "text": "In 2020, Grove recorded 39 incidents.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "wrong year",
+    "refs": [
+      "Grove recorded 39 incidents in 2019."
+    ]
+  },
+  {
+    "text": "Grove employees logged 39 hours.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "population",
+    "refs": [
+      "Grove visitors logged 39 hours."
+    ]
+  },
+  {
+    "text": "Grove payroll was $39.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "absent",
+    "refs": []
+  },
+  {
+    "text": "Grove mass was 39 kg.",
+    "verdict": "NEEDS HUMAN REVIEW",
+    "kind": "unit",
+    "refs": [
+      "Grove mass was 39 km."
+    ]
+  },
+  {
+    "text": "Grove dispatch latency decreased by 15%.",
+    "verdict": "CONTRADICTED",
+    "kind": "relative",
+    "refs": [
+      "Grove dispatch latency,195,156,ms"
+    ],
+    "num": "20",
+    "fix": "Grove dispatch latency decreased by 20%."
+  },
+  {
+    "text": "Grove adoption increased by 4 percentage points.",
+    "verdict": "SUPPORTED",
+    "kind": "points",
+    "refs": [
+      "Grove adoption,30,34,%"
+    ],
+    "num": "4"
+  },
+  {
+    "text": "Grove losses increased by 50%.",
+    "verdict": "NEEDS HUMAN REVIEW",
+    "kind": "zero",
+    "refs": [
+      "Grove losses,0,39,"
+    ]
+  },
+  {
+    "text": "Grove inventory was 39 units.",
+    "verdict": "CONFLICTING EVIDENCE",
+    "kind": "versions",
+    "refs": [
+      "Grove inventory was 39 units.",
+      "Grove inventory was 43 units."
+    ]
+  },
+  {
+    "text": "Grove load was 39.2 kg.",
+    "verdict": "SUPPORTED",
+    "kind": "rounding",
+    "refs": [
+      "Grove load was 39.24 kg."
+    ],
+    "num": "39.2"
+  },
+  {
+    "text": "Grove distance was 39 km.",
+    "verdict": "CONTRADICTED",
+    "kind": "conversion",
+    "refs": [
+      "Grove distance was 40000 m."
+    ],
+    "num": "40",
+    "fix": "Grove distance was 40 km."
+  },
+  {
+    "text": "Grove capacity was 39 beds.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "unrelated",
+    "refs": [
+      "Grove vacancies were 39 beds."
+    ]
+  },
+  {
+    "text": "Grove temperature was -39 °C.",
+    "verdict": "SUPPORTED",
+    "kind": "signed",
+    "refs": [
+      "Grove temperature was -39 °C."
+    ],
+    "num": "-39"
+  },
+  {
+    "text": "Grove output ratio was 3:1.",
+    "verdict": "SUPPORTED",
+    "kind": "ratio",
+    "refs": [
+      "Grove output ratio was 117:39."
+    ],
+    "num": "3"
+  },
+  {
+    "text": "Grove repairs cost $39.",
+    "verdict": "SUPPORTED",
+    "kind": "paraphrase",
+    "refs": [
+      "Repair expenses at Grove were $39."
+    ],
+    "num": "39"
+  },
+  {
+    "text": "Grove stock rose by 12%.",
+    "verdict": "CONTRADICTED",
+    "kind": "prose pair",
+    "refs": [
+      "Grove stock rose from 390 to 429."
+    ],
+    "num": "10",
+    "fix": "Grove stock rose by 10%."
+  }
+]

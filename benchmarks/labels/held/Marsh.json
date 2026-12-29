@@ -1,0 +1,160 @@
+[
+  {
+    "text": "In 2022, Marsh served 45 clients.",
+    "verdict": "SUPPORTED",
+    "kind": "count",
+    "refs": [
+      "Marsh served 45 clients in 2022."
+    ],
+    "num": "45"
+  },
+  {
+    "text": "Marsh yield was 32%.",
+    "verdict": "CONTRADICTED",
+    "kind": "percentage",
+    "refs": [
+      "Marsh yield was 34%."
+    ],
+    "num": "34",
+    "fix": "Marsh yield was 34%."
+  },
+  {
+    "text": "Marsh revenue was $45,000.",
+    "verdict": "SUPPORTED",
+    "kind": "currency",
+    "refs": [
+      "Marsh revenue was $45,000."
+    ],
+    "num": "45000"
+  },
+  {
+    "text": "In 2022, Marsh recorded 45 incidents.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "wrong year",
+    "refs": [
+      "Marsh recorded 45 incidents in 2021."
+    ]
+  },
+  {
+    "text": "Marsh employees logged 45 hours.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "population",
+    "refs": [
+      "Marsh visitors logged 45 hours."
+    ]
+  },
+  {
+    "text": "Marsh payroll was $45.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "absent",
+    "refs": []
+  },
+  {
+    "text": "Marsh mass was 45 kg.",
+    "verdict": "NEEDS HUMAN REVIEW",
+    "kind": "unit",
+    "refs": [
+      "Marsh mass was 45 km."
+    ]
+  },
+  {
+    "text": "Marsh dispatch latency decreased by 15%.",
+    "verdict": "CONTRADICTED",
+    "kind": "relative",
+    "refs": [
+      "Marsh dispatch latency,225,180,ms"
+    ],
+    "num": "20",
+    "fix": "Marsh dispatch latency decreased by 20%."
+  },
+  {
+    "text": "Marsh adoption increased by 4 percentage points.",
+    "verdict": "SUPPORTED",
+    "kind": "points",
+    "refs": [
+      "Marsh adoption,32,36,%"
+    ],
+    "num": "4"
+  },
+  {
+    "text": "Marsh losses increased by 50%.",
+    "verdict": "NEEDS HUMAN REVIEW",
+    "kind": "zero",
+    "refs": [
+      "Marsh losses,0,45,"
+    ]
+  },
+  {
+    "text": "Marsh inventory was 45 units.",
+    "verdict": "CONFLICTING EVIDENCE",
+    "kind": "versions",
+    "refs": [
+      "Marsh inventory was 45 units.",
+      "Marsh inventory was 49 units."
+    ]
+  },
+  {
+    "text": "Marsh load was 45.2 kg.",
+    "verdict": "SUPPORTED",
+    "kind": "rounding",
+    "refs": [
+      "Marsh load was 45.24 kg."
+    ],
+    "num": "45.2"
+  },
+  {
+    "text": "Marsh distance was 45 km.",
+    "verdict": "CONTRADICTED",
+    "kind": "conversion",
+    "refs": [
+      "Marsh distance was 46000 m."
+    ],
+    "num": "46",
+    "fix": "Marsh distance was 46 km."
+  },
+  {
+    "text": "Marsh capacity was 45 beds.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "unrelated",
+    "refs": [
+      "Marsh vacancies were 45 beds."
+    ]
+  },
+  {
+    "text": "Marsh temperature was -45 °C.",
+    "verdict": "SUPPORTED",
+    "kind": "signed",
+    "refs": [
+      "Marsh temperature was -45 °C."
+    ],
+    "num": "-45"
+  },
+  {
+    "text": "Marsh output ratio was 3:1.",
+    "verdict": "SUPPORTED",
+    "kind": "ratio",
+    "refs": [
+      "Marsh output ratio was 135:45."
+    ],
+    "num": "3"
+  },
+  {
+    "text": "Marsh repairs cost $45.",
+    "verdict": "SUPPORTED",
+    "kind": "paraphrase",
+    "refs": [
+      "Repair expenses at Marsh were $45."
+    ],
+    "num": "45"
+  },
+  {
+    "text": "Marsh stock rose by 12%.",
+    "verdict": "CONTRADICTED",
+    "kind": "prose pair",
+    "refs": [
+      "Marsh stock rose from 450 to 495."
+    ],
+    "num": "10",
+    "fix": "Marsh stock rose by 10%."
+  }
+]

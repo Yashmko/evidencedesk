@@ -1,0 +1,4 @@
+metric,before,after,unit
+Glade dispatch latency,105,84,ms
+Glade adoption,24,28,%
+Glade losses,0,21,

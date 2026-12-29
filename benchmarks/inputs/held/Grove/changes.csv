@@ -1,0 +1,4 @@
+metric,before,after,unit
+Grove dispatch latency,195,156,ms
+Grove adoption,30,34,%
+Grove losses,0,39,

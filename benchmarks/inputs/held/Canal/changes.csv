@@ -1,0 +1,4 @@
+metric,before,after,unit
+Canal dispatch latency,120,96,ms
+Canal adoption,25,29,%
+Canal losses,0,24,

@@ -1,0 +1,4 @@
+metric,before,after,unit
+Ferry dispatch latency,60,48,ms
+Ferry adoption,21,25,%
+Ferry losses,0,12,

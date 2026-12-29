@@ -1,0 +1,160 @@
+[
+  {
+    "text": "In 2019, Summit served 36 clients.",
+    "verdict": "SUPPORTED",
+    "kind": "count",
+    "refs": [
+      "Summit served 36 clients in 2019."
+    ],
+    "num": "36"
+  },
+  {
+    "text": "Summit yield was 29%.",
+    "verdict": "CONTRADICTED",
+    "kind": "percentage",
+    "refs": [
+      "Summit yield was 31%."
+    ],
+    "num": "31",
+    "fix": "Summit yield was 31%."
+  },
+  {
+    "text": "Summit revenue was $36,000.",
+    "verdict": "SUPPORTED",
+    "kind": "currency",
+    "refs": [
+      "Summit revenue was $36,000."
+    ],
+    "num": "36000"
+  },
+  {
+    "text": "In 2019, Summit recorded 36 incidents.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "wrong year",
+    "refs": [
+      "Summit recorded 36 incidents in 2018."
+    ]
+  },
+  {
+    "text": "Summit employees logged 36 hours.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "population",
+    "refs": [
+      "Summit visitors logged 36 hours."
+    ]
+  },
+  {
+    "text": "Summit payroll was $36.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "absent",
+    "refs": []
+  },
+  {
+    "text": "Summit mass was 36 kg.",
+    "verdict": "NEEDS HUMAN REVIEW",
+    "kind": "unit",
+    "refs": [
+      "Summit mass was 36 km."
+    ]
+  },
+  {
+    "text": "Summit dispatch latency decreased by 15%.",
+    "verdict": "CONTRADICTED",
+    "kind": "relative",
+    "refs": [
+      "Summit dispatch latency,180,144,ms"
+    ],
+    "num": "20",
+    "fix": "Summit dispatch latency decreased by 20%."
+  },
+  {
+    "text": "Summit adoption increased by 4 percentage points.",
+    "verdict": "SUPPORTED",
+    "kind": "points",
+    "refs": [
+      "Summit adoption,29,33,%"
+    ],
+    "num": "4"
+  },
+  {
+    "text": "Summit losses increased by 50%.",
+    "verdict": "NEEDS HUMAN REVIEW",
+    "kind": "zero",
+    "refs": [
+      "Summit losses,0,36,"
+    ]
+  },
+  {
+    "text": "Summit inventory was 36 units.",
+    "verdict": "CONFLICTING EVIDENCE",
+    "kind": "versions",
+    "refs": [
+      "Summit inventory was 36 units.",
+      "Summit inventory was 40 units."
+    ]
+  },
+  {
+    "text": "Summit load was 36.2 kg.",
+    "verdict": "SUPPORTED",
+    "kind": "rounding",
+    "refs": [
+      "Summit load was 36.24 kg."
+    ],
+    "num": "36.2"
+  },
+  {
+    "text": "Summit distance was 36 km.",
+    "verdict": "CONTRADICTED",
+    "kind": "conversion",
+    "refs": [
+      "Summit distance was 37000 m."
+    ],
+    "num": "37",
+    "fix": "Summit distance was 37 km."
+  },
+  {
+    "text": "Summit capacity was 36 beds.",
+    "verdict": "INSUFFICIENT EVIDENCE",
+    "kind": "unrelated",
+    "refs": [
+      "Summit vacancies were 36 beds."
+    ]
+  },
+  {
+    "text": "Summit temperature was -36 °C.",
+    "verdict": "SUPPORTED",
+    "kind": "signed",
+    "refs": [
+      "Summit temperature was -36 °C."
+    ],
+    "num": "-36"
+  },
+  {
+    "text": "Summit output ratio was 3:1.",
+    "verdict": "SUPPORTED",
+    "kind": "ratio",
+    "refs": [
+      "Summit output ratio was 108:36."
+    ],
+    "num": "3"
+  },
+  {
+    "text": "Summit repairs cost $36.",
+    "verdict": "SUPPORTED",
+    "kind": "paraphrase",
+    "refs": [
+      "Repair expenses at Summit were $36."
+    ],
+    "num": "36"
+  },
+  {
+    "text": "Summit stock rose by 12%.",
+    "verdict": "CONTRADICTED",
+    "kind": "prose pair",
+    "refs": [
+      "Summit stock rose from 360 to 396."
+    ],
+    "num": "10",
+    "fix": "Summit stock rose by 10%."
+  }
+]

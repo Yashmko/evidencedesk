@@ -1,0 +1,4 @@
+metric,before,after,unit
+Canyon dispatch latency,165,132,ms
+Canyon adoption,28,32,%
+Canyon losses,0,33,
