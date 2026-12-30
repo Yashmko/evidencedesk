@@ -1,0 +1,206 @@
+[
+  {
+    "v": 1,
+    "split": "held",
+    "count": 162,
+    "macroPrecision": 0.3611111111111111,
+    "macroRecall": 0.3928571428571429,
+    "macroF1": 0.285,
+    "classes": [
+      {
+        "verdict": "SUPPORTED",
+        "actual": 63,
+        "precision": 0.5555555555555556,
+        "recall": 0.7142857142857143,
+        "f1": 0.625,
+        "fpr": 0.36363636363636365
+      },
+      {
+        "verdict": "CONTRADICTED",
+        "actual": 36,
+        "precision": 1,
+        "recall": 0.25,
+        "f1": 0.4,
+        "fpr": 0
+      },
+      {
+        "verdict": "INSUFFICIENT EVIDENCE",
+        "actual": 36,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "fpr": 0
+      },
+      {
+        "verdict": "CONFLICTING EVIDENCE",
+        "actual": 9,
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "fpr": 0
+      },
+      {
+        "verdict": "NEEDS HUMAN REVIEW",
+        "actual": 18,
+        "precision": 0.25,
+        "recall": 1,
+        "f1": 0.4,
+        "fpr": 0.375
+      }
+    ],
+    "confusion": [
+      [
+        45,
+        0,
+        0,
+        0,
+        18,
+        0
+      ],
+      [
+        0,
+        9,
+        0,
+        0,
+        27,
+        0
+      ],
+      [
+        27,
+        0,
+        0,
+        0,
+        9,
+        0
+      ],
+      [
+        9,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        18,
+        0
+      ]
+    ],
+    "accuracy": 0.4444444444444444,
+    "evidence": 0.9285714285714286,
+    "numeric": 0.5454545454545454,
+    "corrections": 0.25,
+    "extraction": 1,
+    "unsupportedAccepted": 36,
+    "abstention": 0.42857142857142855,
+    "complete": 1,
+    "elapsedMs": 30.547030999999947,
+    "peakKiB": 88948
+  },
+  {
+    "v": 2,
+    "split": "held",
+    "count": 162,
+    "macroPrecision": 0.96,
+    "macroRecall": 0.9714285714285715,
+    "macroF1": 0.9623931623931623,
+    "classes": [
+      {
+        "verdict": "SUPPORTED",
+        "actual": 63,
+        "precision": 1,
+        "recall": 0.8571428571428571,
+        "f1": 0.9230769230769231,
+        "fpr": 0
+      },
+      {
+        "verdict": "CONTRADICTED",
+        "actual": 36,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "fpr": 0
+      },
+      {
+        "verdict": "INSUFFICIENT EVIDENCE",
+        "actual": 36,
+        "precision": 0.8,
+        "recall": 1,
+        "f1": 0.8888888888888888,
+        "fpr": 0.07142857142857142
+      },
+      {
+        "verdict": "CONFLICTING EVIDENCE",
+        "actual": 9,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "fpr": 0
+      },
+      {
+        "verdict": "NEEDS HUMAN REVIEW",
+        "actual": 18,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "fpr": 0
+      }
+    ],
+    "confusion": [
+      [
+        54,
+        0,
+        9,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        36,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        36,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        9,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        18,
+        0
+      ]
+    ],
+    "accuracy": 0.9444444444444444,
+    "evidence": 0.9285714285714286,
+    "numeric": 0.9090909090909091,
+    "corrections": 1,
+    "extraction": 1,
+    "unsupportedAccepted": 0,
+    "abstention": 1,
+    "complete": 1,
+    "elapsedMs": 10473.455882,
+    "peakKiB": 464412
+  }
+]

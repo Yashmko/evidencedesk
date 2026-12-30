@@ -1,8 +1,18 @@
 # Release verification
 
-2026-12-29 · Node 24.22.3 · Linux x86-64 · local Chromium via Playwright.
+## Release check · 30 December 2026
 
-A new Git clone at 3ee557a ran npm ci with the lockfile, npm audit, type checking, lint, 30 unit and component checks, production build, browser automation, process recovery and held-out evaluation. Code and dependencies were unchanged by the subsequent documentation and media packaging. See [console output](clean-clone.txt), [dependency check](npm-audit.json), [repeat scores](../benchmarks/clean-scores.json) and [repeat interruption timings](../benchmarks/clean-recovery.json).
+A separate clone at [8bd55c7](https://github.com/Yashmko/evidencedesk/commit/8bd55c7f751b0372d0b4fe59fbd4d5176fad8573) passed installation, dependency audit, type checking, lint, 35 tests, production build, Chromium, process recovery, benchmark and JSON replay on Linux. See the [console output](release-checks.txt). npm reported zero known vulnerabilities. Prettier ran before the commit.
+
+The [two-row comparison](screens/comparison.png) uses South as the denominator even when the CSV lists North first. Playwright approved two edits including a negative currency, then replayed the export. The checker rejected both a changed source row and altered operands that would have produced the same result. Other new cases include mismatched periods, opposite roles, reversed ratios and duplicate baselines.
+
+The [release scores](../benchmarks/release-scores.json) reproduce the earlier verdicts. Both raw sets of scored rows matched the original JSON byte for byte. V2 took 10.47 seconds and the worker peaked at 453.5 MiB. The [three interrupted runs](../benchmarks/release-recovery.json) retained their committed prefixes, completed all 24 claims and matched an uninterrupted run. A separate [model integration run](../benchmarks/release-model.json) used local llama.cpp and SmolLM2 with synthetic evidence.
+
+## Earlier checks · 29 December 2026
+
+Node 24.22.3 · Linux x86-64 · local Chromium via Playwright.
+
+A new Git clone at 3ee557a ran npm ci with the lockfile, npm audit, type checking, lint, 30 unit and component checks, production build, browser automation, process recovery and held-out evaluation. See [console output](clean-clone.txt), [dependency check](npm-audit.json), [repeat scores](../benchmarks/clean-scores.json) and [repeat interruption timings](../benchmarks/clean-recovery.json).
 
 Browser sweeps checked 320, 375, 390, 768, 1024, 1366, 1440 and 1920 CSS pixels. The suite exercises uploads, pasted text without evidence, review, rejection, undo, approval, source inspector, cancellation, resume, server restart, history search and deletion. The API downloads were opened, checked for expected content and independently replayed. PDF output was rasterized and inspected. Screenshots are in [screens](screens/). The initial laptop view clipped the lower sample action. Pass one reduced vertical spacing. Pass two addressed the rotated mobile sample overflow, headline wraps, evidence dialog portal and action visibility. A later review removed unrelated candidate rows from the primary inspector.
 

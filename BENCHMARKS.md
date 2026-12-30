@@ -61,3 +61,7 @@ The runner opens labels after producing the predictions for each version. Only t
 | 21 | compare_values | 5.646 s | 5.969 s | 0 / 0 |
 
 All three completed with every committed finding retained and semantically identical output to the control. The first control during development extracted only 22 of 24. Two counts looked like years. The new parser checks preceding context and the test suite preserves both examples. A different crash inside uncommitted work may repeat that work.
+
+## Rerun from a clean checkout
+
+On 30 December, the code at 8bd55c7 produced byte-identical V1 and V2 row outputs with the frozen inputs and answer keys. This repeats the same evaluation after additional regression fixes. It provides no new blind test data. [Scores and resource measurements](benchmarks/release-scores.json) · [Recovery data](benchmarks/release-recovery.json) · [QA record](docs/QA.md)

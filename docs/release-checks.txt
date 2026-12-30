@@ -1,0 +1,304 @@
+8bd55c7f751b0372d0b4fe59fbd4d5176fad8573
+v24.22.3
+11.19.1
+npm warn deprecated @opentelemetry/sdk-trace-base@2.0.1: Use @opentelemetry/sdk-trace package
+npm warn deprecated @opentelemetry/sdk-trace-base@2.0.1: Use @opentelemetry/sdk-trace package
+npm warn deprecated @opentelemetry/sdk-trace-base@2.0.1: Use @opentelemetry/sdk-trace package
+
+added 229 packages in 14s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   protobufjs@7.6.6 (postinstall: node scripts/postinstall)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+found 0 vulnerabilities
+
+> evidencedesk@1.0.0 typecheck
+> tsc
+
+
+> evidencedesk@1.0.0 lint
+> biome lint src web scripts tests benchmarks/*.ts
+
+Checked 29 files in 87ms. No fixes applied.
+
+> evidencedesk@1.0.0 test
+> node --test --test-isolation=none tests/*.test.ts
+
+✔ performance.txt (16.937144ms)
+✔ citation.txt (12.16556ms)
+✔ states.md (44.541836ms)
+✔ draft and independent replay (106.92716ms)
+✔ year-like parcel counts remain claims (0.630278ms)
+✔ Battery life rose by 25% from 4 h to 5 h. SUPPORTED (1.674432ms)
+✔ Response time improved by 25%. CONTRADICTED (1.609069ms)
+✔ Uptake rose by 12 percentage points. SUPPORTED (1.049658ms)
+✔ Uptake rose by 12%. CONTRADICTED (1.643451ms)
+✔ Defects increased by 9%. NEEDS HUMAN REVIEW (1.511162ms)
+✔ An adult weighed 59 kg. NEEDS HUMAN REVIEW (1.196448ms)
+✔ Expenses were €2,300. SUPPORTED (3.263827ms)
+✔ Duration was 1.5 s. SUPPORTED (0.662316ms)
+✔ Pulse was between 56 and 76. SUPPORTED (0.842627ms)
+✔ Distance decreased from 16 km to 14 km. SUPPORTED (0.762947ms)
+✔ Distance was 25 m. SUPPORTED (1.556119ms)
+✔ Ratio of cats to dogs was 3:2. SUPPORTED (4.861319ms)
+✔ Orders were 99. CONFLICTING EVIDENCE (2.454175ms)
+✔ Orders were 99. SUPPORTED (0.797629ms)
+✔ Rate was 10%. CONFLICTING EVIDENCE (1.963462ms)
+✔ In 2016, employment was 45%. INSUFFICIENT EVIDENCE (0.793363ms)
+✔ In 2016, adult employment was 45%. INSUFFICIENT EVIDENCE (0.630608ms)
+✔ Storage was 10 GB. NEEDS HUMAN REVIEW (0.476847ms)
+✔ The dose was 9 g. INSUFFICIENT EVIDENCE (0.171077ms)
+✔ offsets and multiple clauses (0.333511ms)
+✔ reject bad files (14.699861ms)
+✔ provider is bounded and validates its reply (85.497736ms)
+✔ Word body extraction, malformed package rejection and URL policy (21.952474ms)
+✔ mismatched quotations must never be published (0.772962ms)
+✔ two-row measurement CSV keeps both rows in the trace (1.697482ms)
+✔ named comparison uses the reference population as denominator, regardless of row order (1.394186ms)
+✔ dated series preserve each cited row and reported direction (2.273798ms)
+✔ mismatched groups and conflicting baselines cannot substantiate a comparison (1.695109ms)
+✔ single endpoints and ordered ratios require the right context (2.626659ms)
+✔ currency signs survive extraction and corrections change the sign only once (1.54369ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 776.838031
+
+> evidencedesk@1.0.0 build
+> vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 2242 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                              0.51 kB │ gzip:  0.32 kB
+dist/assets/ibm-plex-mono-latin-400-normal-DTeCSTVy.woff2   14.67 kB
+dist/assets/inter-latin-wght-normal-CYcOjjCb.woff2          49.08 kB
+dist/assets/newsreader-latin-wght-normal-CdQabY9l.woff2     61.70 kB
+dist/assets/newsreader-latin-wght-italic-Cr_-1ihI.woff2     67.52 kB
+dist/assets/index-BxYXzJvR.css                              12.51 kB │ gzip:  4.07 kB
+dist/assets/index-Bo0VKxRw.js                              248.11 kB │ gzip: 78.69 kB
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/lucide-react/dist/esm/context.mjs" may not be preserved when bundling.
+   ╭─[ node_modules/lucide-react/dist/esm/context.mjs:2:1 ]
+   │
+ 2 │ "use client";
+   │ ──────┬──────
+   │       ╰──────── module level directive may not be preserved
+   │
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/lucide-react/dist/esm/Icon.mjs" may not be preserved when bundling.
+   ╭─[ node_modules/lucide-react/dist/esm/Icon.mjs:2:1 ]
+   │
+ 2 │ "use client";
+   │ ──────┬──────
+   │       ╰──────── module level directive may not be preserved
+   │
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+✓ built in 622ms
+
+> evidencedesk@1.0.0 test:e2e
+> node scripts/browser.ts
+
+http://127.0.0.1:3145
+Omega worker ready · PID 2715
+http://127.0.0.1:3145
+Browser, restart, upload, cancellation, decisions, exports and viewport checks passed. [
+   320,  375,  390,
+   768, 1024, 1366,
+  1440, 1920
+]
+
+> evidencedesk@1.0.0 test:recovery
+> node scripts/recovery.ts
+
+Omega worker ready · PID 2984
+Omega worker ready · PID 3006
+{
+  point: 3,
+  resumedAt: 'compare_values',
+  saved: 3,
+  recoveryMs: 6346,
+  completionMs: 8905,
+  duplicateWrites: 0,
+  repeatedComparisons: 0,
+  complete: 24,
+  semanticMatch: true
+}
+Omega worker ready · PID 3030
+{
+  point: 12,
+  resumedAt: 'check_citations',
+  saved: 12,
+  recoveryMs: 3489,
+  completionMs: 5002,
+  duplicateWrites: 0,
+  repeatedComparisons: 0,
+  complete: 24,
+  semanticMatch: true
+}
+Omega worker ready · PID 3073
+{
+  point: 21,
+  resumedAt: 'compare_values',
+  saved: 21,
+  recoveryMs: 3526,
+  completionMs: 3792,
+  duplicateWrites: 0,
+  repeatedComparisons: 0,
+  complete: 24,
+  semanticMatch: true
+}
+
+> evidencedesk@1.0.0 evaluate
+> node benchmarks/run.ts
+
+{
+  v: 1,
+  split: 'held',
+  count: 162,
+  macroPrecision: 0.3611111111111111,
+  macroRecall: 0.3928571428571429,
+  macroF1: 0.285,
+  classes: [
+    {
+      verdict: 'SUPPORTED',
+      actual: 63,
+      precision: 0.5555555555555556,
+      recall: 0.7142857142857143,
+      f1: 0.625,
+      fpr: 0.36363636363636365
+    },
+    {
+      verdict: 'CONTRADICTED',
+      actual: 36,
+      precision: 1,
+      recall: 0.25,
+      f1: 0.4,
+      fpr: 0
+    },
+    {
+      verdict: 'INSUFFICIENT EVIDENCE',
+      actual: 36,
+      precision: 0,
+      recall: 0,
+      f1: 0,
+      fpr: 0
+    },
+    {
+      verdict: 'CONFLICTING EVIDENCE',
+      actual: 9,
+      precision: 0,
+      recall: 0,
+      f1: 0,
+      fpr: 0
+    },
+    {
+      verdict: 'NEEDS HUMAN REVIEW',
+      actual: 18,
+      precision: 0.25,
+      recall: 1,
+      f1: 0.4,
+      fpr: 0.375
+    }
+  ],
+  confusion: [
+    [ 45, 0, 0, 0, 18, 0 ],
+    [ 0, 9, 0, 0, 27, 0 ],
+    [ 27, 0, 0, 0, 9, 0 ],
+    [ 9, 0, 0, 0, 0, 0 ],
+    [ 0, 0, 0, 0, 18, 0 ]
+  ],
+  accuracy: 0.4444444444444444,
+  evidence: 0.9285714285714286,
+  numeric: 0.5454545454545454,
+  corrections: 0.25,
+  extraction: 1,
+  unsupportedAccepted: 36,
+  abstention: 0.42857142857142855,
+  complete: 1,
+  elapsedMs: 30.547030999999947,
+  peakKiB: 88948
+}
+Omega worker ready · PID 3101
+{
+  v: 2,
+  split: 'held',
+  count: 162,
+  macroPrecision: 0.96,
+  macroRecall: 0.9714285714285715,
+  macroF1: 0.9623931623931623,
+  classes: [
+    {
+      verdict: 'SUPPORTED',
+      actual: 63,
+      precision: 1,
+      recall: 0.8571428571428571,
+      f1: 0.9230769230769231,
+      fpr: 0
+    },
+    {
+      verdict: 'CONTRADICTED',
+      actual: 36,
+      precision: 1,
+      recall: 1,
+      f1: 1,
+      fpr: 0
+    },
+    {
+      verdict: 'INSUFFICIENT EVIDENCE',
+      actual: 36,
+      precision: 0.8,
+      recall: 1,
+      f1: 0.8888888888888888,
+      fpr: 0.07142857142857142
+    },
+    {
+      verdict: 'CONFLICTING EVIDENCE',
+      actual: 9,
+      precision: 1,
+      recall: 1,
+      f1: 1,
+      fpr: 0
+    },
+    {
+      verdict: 'NEEDS HUMAN REVIEW',
+      actual: 18,
+      precision: 1,
+      recall: 1,
+      f1: 1,
+      fpr: 0
+    }
+  ],
+  confusion: [
+    [ 54, 0, 9, 0, 0, 0 ],
+    [ 0, 36, 0, 0, 0, 0 ],
+    [ 0, 0, 36, 0, 0, 0 ],
+    [ 0, 0, 0, 9, 0, 0 ],
+    [ 0, 0, 0, 0, 18, 0 ]
+  ],
+  accuracy: 0.9444444444444444,
+  evidence: 0.9285714285714286,
+  numeric: 0.9090909090909091,
+  corrections: 1,
+  extraction: 1,
+  unsupportedAccepted: 0,
+  abstention: 1,
+  complete: 1,
+  elapsedMs: 10473.455882,
+  peakKiB: 464412
+}
+
+> evidencedesk@1.0.0 check
+> node scripts/check.ts docs/example/audit.json fixtures
+
+{ claims: 1, calculations: 1, files: 2 }

@@ -2,7 +2,7 @@
 
 Use Node 24.12 or later in the 24 series, npm and a current browser. This project uses native Node TypeScript stripping and node:sqlite. Tested on Linux with Node 24.22.3 and npm 11.19.1. Allow about 600 MB for the checkout and installed dependencies plus space for the npm cache, local documents and optional browser tools.
 
-1. Unzip the source archive, or run `git clone evidencedesk.bundle evidencedesk` to retain the history.
+1. With authorized access, run `git clone https://github.com/Yashmko/evidencedesk.git`. Alternatively unzip the source archive or use `git clone evidencedesk.bundle evidencedesk` for offline history.
 2. In the directory containing package.json run `npm ci` and `npm run build`.
 3. Run `npm start`, then visit http://127.0.0.1:3000. Keep the terminal running for background work. Stop with Ctrl+C. Starting again reopens the same local store.
 4. Choose a sample or attach files. On small screens select a highlight to switch panes. History opens prior audits, including incomplete ones. Delete removes the audit and its dependent rows.

@@ -50,7 +50,7 @@ The included 145.6-second silent, captioned H.264 recording uses a disposable lo
 - [x] Select Problem 05 and Track 01. Overall consideration follows the guide.
 - [x] Prepare runnable source, clean-clone setup, demo, trace and evaluation screenshots, architecture, anti-hallucination paragraph and judge protocol.
 - [ ] Confirm prior-work disclosure with all team members. This workspace began empty. Codex assisted the implementation during the build period. Dependencies, fonts and Census data are pre-existing.
-- [ ] Create private GitHub remote and push reviewed history. Current integration denied creation.
+- [x] Push the reviewed history to the [owner-created private repository](https://github.com/Yashmko/evidencedesk) and check the remote branch and visibility.
 - [ ] Obtain separate owner permission for public release. Verify a public clone and video access without sign-in.
 - [ ] Participant submits through Spaces by 7 January 2027 at 11:59 PM IST. This kit does not submit anything.
 - [ ] Prepare for 9–10 January mentoring and elimination, then the 16 January final if shortlisted.

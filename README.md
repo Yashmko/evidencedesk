@@ -8,7 +8,7 @@ Check numerical claims in a draft against the sources you supply. EvidenceDesk l
 
 ### Try it in a minute
 
-Install Node.js 24.12+ with npm. In the repository root run:
+Install Node.js 24.12 or later in the 24 series with npm. Run these commands in the repository root.
 
 ```sh
 npm ci
@@ -20,7 +20,7 @@ Open [127.0.0.1:3000](http://127.0.0.1:3000). Choose **Try a sample → Performa
 | What to inspect | Evidence |
 |---|---|
 | End-to-end walk-through | [Captioned demo, 2 min 26 s](docs/submission/EvidenceDesk.mp4) · [Mobile review](docs/screens/trace-mobile.png) |
-| Live interruption | `npm run test:recovery` kills and replaces real workers. [3/3 resumed](benchmarks/recovery.json) with matching final results and zero duplicate findings |
+| Live interruption | `npm run test:recovery` kills and replaces real workers. [3/3 resumed](benchmarks/release-recovery.json) with matching final results and zero duplicate findings |
 | Omega 1.17.0 | [Worker](src/worker.ts) executes specialized tools in checkpointed graphs. A SQLite ledger and a separate durable workflow ID bridge process restarts |
 | Future AGI | [TraceAI spans](docs/screens/traceai.png) and [Agent Learning Kit checks](docs/screens/evaluation.png) run locally. [Raw SDK results](benchmarks/held/v2.json) |
 | Held-out evaluation | 153/162 synthetic verdicts correct, macro F1 0.962 vs 0.285 for first-match V1. Nine paraphrases missed. [Methods, confusion matrices and caveats](BENCHMARKS.md) |
@@ -55,6 +55,6 @@ After `npm run build`, keep `npm run server` open in one terminal. Run `DESK_PAC
 
 The default is a bounded, deterministic Omega workflow. Optional local model ranking was exercised separately with SmolLM2. The benchmark and video use deterministic mode. The system cannot verify every sentence in arbitrary prose. Examine unmapped text, rejected evidence and context before publication.
 
-[Install](docs/INSTALL.md) · [Architecture](ARCHITECTURE.md) · [Limits](LIMITATIONS.md) · [Privacy](SECURITY.md) · [Samples and attribution](fixtures/README.md) · [Rules](docs/RULES.md) · [Judge guide](docs/submission/README.md)
+[Install](docs/INSTALL.md) · [Release checks](docs/QA.md) · [Example PDF](docs/example/audit.pdf) · [Regional comparison](docs/screens/comparison.png) · [Architecture](ARCHITECTURE.md) · [Limits](LIMITATIONS.md) · [Privacy](SECURITY.md) · [Samples and attribution](fixtures/README.md) · [Rules](docs/RULES.md) · [Judge guide](docs/submission/README.md)
 
-Created during the build period with Codex assistance. No pre-existing EvidenceDesk application code was supplied. Open-source dependencies, typefaces and the Census table predate the project. The entry has not been submitted.
+Created during the build period with Codex assistance. No pre-existing EvidenceDesk application code was supplied. Open-source dependencies, typefaces and the Census table predate the project. The owner supplied the [MIT license](LICENSE). The entry has not been submitted.

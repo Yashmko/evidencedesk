@@ -1,0 +1,168 @@
+{
+  "model": "smollm2",
+  "events": [
+    {
+      "at": "2026-12-30T04:30:56.213Z",
+      "label": "Queued",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-30T04:31:00.068Z",
+      "label": "Reading report",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-30T04:31:00.130Z",
+      "label": "Identifying claims",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-30T04:31:00.153Z",
+      "label": "Locating evidence",
+      "detail": "Claim 1"
+    },
+    {
+      "at": "2026-12-30T04:31:01.115Z",
+      "label": "Local model ranked candidates",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-30T04:31:01.126Z",
+      "label": "Checking calculations",
+      "detail": "Claim 1"
+    },
+    {
+      "at": "2026-12-30T04:31:01.135Z",
+      "label": "Reviewing findings",
+      "detail": "Claim 1"
+    },
+    {
+      "at": "2026-12-30T04:31:01.148Z",
+      "label": "Preparing audit",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-30T04:31:01.153Z",
+      "label": "Complete",
+      "detail": ""
+    }
+  ],
+  "finding": {
+    "id": "9580f933-951f-4be1-81a8-2b017167847d-0",
+    "claim": {
+      "text": "Lime samples weighed 275 g.",
+      "page": 1,
+      "start": 0,
+      "end": 27,
+      "values": [
+        {
+          "raw": "275 g",
+          "n": "275",
+          "unit": "g",
+          "index": 21
+        }
+      ],
+      "years": [],
+      "terms": [
+        "lime",
+        "sample",
+        "weighed"
+      ],
+      "op": "value",
+      "scope": {
+        "context": "lime sample weighed",
+        "period": ""
+      }
+    },
+    "candidates": [
+      {
+        "text": "Lime samples weighed,275,g",
+        "page": 1,
+        "start": 18,
+        "end": 44,
+        "values": [
+          {
+            "raw": "275",
+            "n": "275",
+            "unit": "g",
+            "index": 0
+          }
+        ],
+        "years": [],
+        "terms": [
+          "lime",
+          "sample",
+          "weighed"
+        ],
+        "op": "value",
+        "scope": {
+          "metric": "Lime samples weighed",
+          "unit": "g"
+        },
+        "row": 2,
+        "source": 0,
+        "fields": {
+          "metric": "Lime samples weighed",
+          "value": "275",
+          "unit": "g"
+        },
+        "score": 10.5,
+        "reason": ""
+      },
+      {
+        "text": "Lime samples weighed,0.275,kg",
+        "page": 1,
+        "start": 45,
+        "end": 74,
+        "values": [
+          {
+            "raw": "0.275",
+            "n": "0.275",
+            "unit": "kg",
+            "index": 0
+          }
+        ],
+        "years": [],
+        "terms": [
+          "lime",
+          "sample",
+          "weighed"
+        ],
+        "op": "value",
+        "scope": {
+          "metric": "Lime samples weighed",
+          "unit": "kg"
+        },
+        "row": 3,
+        "source": 0,
+        "fields": {
+          "metric": "Lime samples weighed",
+          "value": "0.275",
+          "unit": "kg"
+        },
+        "score": 10.5,
+        "reason": ""
+      }
+    ],
+    "at": "2026-12-30T04:31:01.128Z",
+    "checks": {
+      "statement": 1,
+      "passage0": 1,
+      "passage1": 1,
+      "grounded": 1
+    },
+    "verdict": "SUPPORTED",
+    "explanation": "The evidence agrees at the precision reported.",
+    "calculation": {
+      "expression": "275",
+      "operation": "value",
+      "operands": [
+        "275",
+        "1"
+      ],
+      "result": "275",
+      "unit": "g",
+      "rounded": "275"
+    }
+  }
+}
