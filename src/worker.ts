@@ -79,11 +79,19 @@ async function work(id: string) {
         break
       case 'find_evidence': {
         const hits = retrieve(c, ps)
-        if (project.model && process.env.DESK_MODEL && hits.length > 1) {
+        if (
+          project.model &&
+          process.env.DESK_MODEL &&
+          hits.length > 1 &&
+          !hits[0].role &&
+          hits[0].reason === hits[1].reason
+        ) {
           const group = hits.slice(0, 5).filter((p) => p.reason === hits[0].reason)
           try {
             const i = await localRanker().rank(c, group)
-            hits.unshift(...hits.splice(i, 1))
+            const selected = group[i]
+            hits.splice(hits.indexOf(selected), 1)
+            hits.unshift(selected)
             guard(() => event(id, 'Local model ranked candidates'))
           } catch {
             guard(() => event(id, 'Model unavailable', 'Using deterministic ranking'))

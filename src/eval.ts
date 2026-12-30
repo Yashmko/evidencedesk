@@ -23,7 +23,9 @@ export function evaluate(f: Finding, project: Project) {
     checks['passage' + i] = snippet === p.text ? Number(metric(snippet, p.text).output) : 0
   }
   if (f.correction && f.calculation)
-    checks.correction = Number(metric(f.correction, f.calculation.rounded, true).output)
+    checks.correction = Number(
+      metric(f.correction.replace(/([-+−])([$€£₹])/g, '$2$1'), f.calculation.rounded, true).output,
+    )
   checks.grounded = Number(
     metric(
       String(

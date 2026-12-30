@@ -117,6 +117,45 @@ try {
   await button('Delete Pasted report.txt')
   await page.getByText('Pasted report.txt').waitFor({ state: 'hidden' })
   await page.keyboard.press('Escape')
+  await button('New audit')
+  const upload = (name: string, body: string) => ({
+    name,
+    buffer: Buffer.from(body),
+    mimeType: name.endsWith('csv') ? 'text/csv' : 'text/plain',
+  })
+  await page
+    .locator('input[type=file]')
+    .first()
+    .setInputFiles(
+      upload('sales.txt', 'In 2024, revenue was 30% higher in North than in South.\nProfit was -$50.'),
+    )
+  await page
+    .locator('input[type=file]')
+    .last()
+    .setInputFiles([
+      upload('regions.csv', 'region,metric,year,value\nNorth,revenue,2024,125\nSouth,revenue,2024,100'),
+      upload('finance.csv', 'metric,value\nProfit,-$35'),
+    ])
+  await button('Verify report')
+  await page.getByText('Final audit').waitFor()
+  await page.getByText(/Baseline · regions/).waitFor()
+  await page.getByText(/Comparison · regions/).waitFor()
+  await sweep('comparison')
+  await button('Approve correction')
+  await page.getByText('Correction approved', { exact: true }).waitFor()
+  await page.locator('article button').last().click()
+  await button('Approve correction')
+  await page.getByText('Correction approved', { exact: true }).waitFor()
+  const paired = await (
+    await page.request.get(app.url + '/api/export/' + page.url().split('#')[1] + '/json')
+  ).json()
+  assert.equal(check(paired).calculations, 2)
+  assert.equal(paired.draft, 'In 2024, revenue was 25% higher in North than in South.\nProfit was -$35.')
+  paired.findings[0].candidates[1].row = 3
+  assert.throws(() => check(paired))
+  paired.findings[0].candidates[1].row = 2
+  paired.findings[0].calculation.operands = ['145', '120', '100']
+  assert.throws(() => check(paired))
   assert.deepEqual(errors, [])
   console.log(
     'Browser, restart, upload, cancellation, decisions, exports and viewport checks passed.',

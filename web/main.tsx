@@ -431,6 +431,7 @@ function Inspector({ a, i, act }: { a: Audit; i: number; act: (kind: string, slo
             <div className="between">
               <small>
                 <FileSpreadsheet />
+                {p.role && (p.role === 'baseline' ? 'Baseline · ' : 'Comparison · ')}
                 {a.sources[p.source].name} ·{' '}
                 {p.row
                   ? 'Row ' + p.row + (p.endRow ? '–' + p.endRow : '')
@@ -702,7 +703,12 @@ function AuditView({ a, act }: { a: Audit; act: (kind: string, slot?: number) =>
             <ArrowLeft />
             Back to report & findings
           </button>
-          {a.findings.length ? (
+          {!report && !list.length && a.findings.length ? (
+            <div className="waiting">
+              <h3>No matching findings</h3>
+              <p>Choose a different group to inspect the evidence.</p>
+            </div>
+          ) : a.findings[index] ? (
             <Inspector key={index} a={a} i={index} act={act} />
           ) : (
             <div className="waiting">

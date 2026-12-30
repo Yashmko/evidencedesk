@@ -31,14 +31,14 @@ export function unit(s: string) {
   return Object.hasOwn(units, s.toLowerCase()) ? units[s.toLowerCase()] : s.toLowerCase()
 }
 const num =
-  /(?<![\p{L}\d_])([$€£₹]?)\s{0,5}([+−-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(?:\s*(%|(?:percentage points?|percent|pp|milliseconds?|seconds?|sec|minutes|hours|days|met(?:er|re)s|kilomet(?:er|re)s|grams|kilograms|dollars|usd|gbp|eur|ms|min|s|h|kg|g|km|cm|mm|m|mb|gb|kwh|kw|w|°c|°f)\b))?/giu
+  /(?<![\p{L}\d_])([+−-]?[$€£₹]|(?:usd|eur|gbp)(?=\s|\d))?\s{0,5}([+−-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(?:\s*(%|(?:percentage points?|percent|pp|milliseconds?|seconds?|sec|minutes|hours|days|met(?:er|re)s|kilomet(?:er|re)s|grams|kilograms|dollars|usd|gbp|eur|ms|min|s|h|kg|g|km|cm|mm|m|mb|gb|kwh|kw|w|°c|°f)\b))?/giu
 const year = /^(19|20)\d\d$/
 const ignore = new Set(
-  'a an the was has were of is are had have at for in to from with by on as its their and reported reports recorded number value metric data showed shows stood reached about around approximately roughly estimated nearly measured than between before after baseline final initial end start increased decreased improved declined grew fell went down up rose dropped reduced higher lower more less increase decrease growth change difference ratio times compared versus vs according during units unit'.split(
+  'a an the was has were of is are had have at for in to from with by on as its their and reported reports recorded number value metric data showed shows stood reached about around approximately roughly estimated nearly measured than between increased decreased improved declined grew fell went down up rose dropped reduced higher lower more less fewer increase decrease growth change difference ratio times compared versus vs according during units unit'.split(
     ' ',
   ),
 )
-const down = /\b(decreas\w*|fell|reduc\w*|declin\w*|dropped|down|lower|less)\b/i,
+const down = /\b(decreas\w*|fell|reduc\w*|declin\w*|dropped|down|lower|less|fewer)\b/i,
   up = /\b(increas\w*|grew|rose|up|higher|more|growth)\b/i
 const magnitude = /\b(million|billion|thousand|trillion)\b/i
 export function statement(text: string, page = 1, start = 0, force = false): Statement {
@@ -49,6 +49,9 @@ export function statement(text: string, page = 1, start = 0, force = false): Sta
     .replace(/(\d)\s*[-–—]\s*(?=\d)/g, (x) => x[0] + ' '.repeat(x.length - 1))
   const rest = masked.replace(num, (whole, prefix, n, suffix, index) => {
     const raw = whole.trim()
+    prefix ??= ''
+    const sign = /^[−-]/.test(prefix) ? '-' : ''
+    const currency = prefix.replace(/^[+−-]/, '')
     const prior = masked.slice(0, index + whole.indexOf(raw)).trim()
     if (
       !force &&
@@ -65,22 +68,26 @@ export function statement(text: string, page = 1, start = 0, force = false): Sta
     else
       values.push({
         raw,
-        n: n.replaceAll(',', '').replace('−', '-'),
-        unit: unit(prefix || suffix || ''),
+        n: sign + n.replaceAll(',', '').replace('−', '-'),
+        unit: unit(currency || suffix || ''),
         index: index + whole.indexOf(raw),
       })
     return ' '
   })
+  // Keep phase qualifiers on standalone values so "before" cannot prove "after".
+  const endpoints = values.length === 2 && /\bbefore\b/i.test(text) && /\bafter\b/i.test(text)
+  const context = endpoints ? rest.replace(/\b(before|after)\b/gi, ' ') : rest
   const terms = [
     ...new Set(
       (
-        rest
+        context
           .toLowerCase()
+          .replace(/\b(?:[a-z]\.){2,}/g, (x) => x.replaceAll('.', ''))
           .replace(/\bresponse (?:time|latency)\b/g, 'latency')
           .match(/[\p{L}][\p{L}\d-]*/gu) ?? []
       )
         .filter((w) => !ignore.has(w))
-        .map((w) => w.replace(/s$/, '')),
+        .map((w) => (w.length > 2 && !w.endsWith('ss') ? w.replace(/s$/, '') : w)),
     ),
   ]
   const dir =
@@ -96,39 +103,7 @@ export function statement(text: string, page = 1, start = 0, force = false): Sta
     values[0].index < text.search(/\bfrom\b/i)
   )
     values.push(values.shift()!)
-  const u = values.at(-1)?.unit
-  const op =
-    magnitude.test(text) ||
-    /\b(?:higher|lower|greater|fewer) than\b|\d\s*[%]?\s*(?:vs\.?|versus)\b|\b(?:decreased|increased|fell|rose) to\b/i.test(
-      text,
-    ) ||
-    (down.test(text) && up.test(text)) ||
-    (/\b(improved)\b/i.test(text) && !dir) ||
-    /\d[eE][+-]?\d|\d\s*\/\s*\d|[<>≤≥]|(?:^|\s)\.\d|\d\s*[–-]\s*[-−]\d/.test(text) ||
-    /\b(not|no|never|under|over|at least|at most|less than|more than|forecast|projected|may|could)\b/i.test(
-      text,
-    )
-      ? 'review'
-      : /\bratio\b|\d\s*:\s*\d|\btimes\b/i.test(text)
-        ? 'ratio'
-        : values.length === 2 && /\bfrom\b/i.test(text)
-          ? 'pair'
-          : u === 'pp'
-            ? dir + ' points'
-            : dir && u === '%'
-              ? dir + ' percent'
-              : values.length === 2 &&
-                  /\bbetween\b|\d\s*[-–—]\s*\d|\bto\b/i.test(text) &&
-                  !dir &&
-                  !/\bfrom\b/i.test(text)
-                ? 'range'
-                : values.length === 2 && (/\bfrom\b|\bbefore\b|\bafter\b/i.test(text) || dir)
-                  ? 'pair'
-                  : dir
-                    ? dir + ' absolute'
-                    : values.length === 1
-                      ? 'value'
-                      : 'review'
+  const op = operation(text, values, dir, endpoints)
   return {
     text,
     page,
@@ -141,11 +116,37 @@ export function statement(text: string, page = 1, start = 0, force = false): Sta
     scope: { context: terms.join(' '), period: years.join('–') },
   }
 }
+function operation(text: string, values: Quantity[], dir: string, endpoints: boolean) {
+  const u = values.at(-1)?.unit
+  if (
+    magnitude.test(text) ||
+    (down.test(text) && up.test(text)) ||
+    (/\bimproved\b/i.test(text) && !dir) ||
+    /\d[eE][+-]?\d|\d\s*\/\s*\d|[<>≤≥]|(?:^|\s)\.\d|\d\s*[–-]\s*[-−]\d|\(\s*[$€£₹]\d/.test(text) ||
+    /\b(not|no|never|under|over|at least|at most|forecast|projected|may|could|greater than)\b/i.test(
+      text,
+    ) ||
+    /\b(decreased|increased|fell|rose) to\b|\d\s*%?\s*(?:vs\.?|versus)\b/i.test(text) ||
+    /\b(?:more|less|fewer|higher|lower) than\s*[$€£₹]?\d/i.test(text) ||
+    /[$€£₹]\s*[-+−]?[\d,.]+\s*%/.test(text) ||
+    /[-+−][$€£₹]\s*[+−-]/.test(text)
+  )
+    return 'review'
+  if (/\bratio\b|\d\s*:\s*\d|\btimes\b/i.test(text)) return 'ratio'
+  if (values.length === 2 && (endpoints || /\bfrom\b/i.test(text))) return 'pair'
+  if (u === 'pp') return dir ? dir + ' points' : 'review'
+  if (dir && u === '%') return dir + ' percent'
+  if (values.length === 2 && /\bbetween\b|\d\s*[-–—]\s*\d|\bto\b/i.test(text) && !dir) return 'range'
+  if (values.length === 2 && dir) return 'pair'
+  if (dir) return dir + ' absolute'
+  return values.length === 1 ? 'value' : 'review'
+}
+
 function sentences(doc: Source, split: boolean) {
   const found: Statement[] = []
   doc.pages.forEach((p, i) => {
     for (const m of p.matchAll(/[^\n]+/g)) {
-      for (const s of m[0].matchAll(/.+?(?:[.!?;](?=\s|$)|$)/g)) {
+      for (const s of m[0].matchAll(/.+?(?:[!?;](?=\s|$)|(?<!\b[A-Za-z]\.[A-Za-z])\.(?=\s|$)|$)/g)) {
         if (s[0].length > 10000) throw Error('Split very long passages into shorter lines.')
         const parts =
           split && /\d/.test(s[0]) && !/\b(?:from|between)\b/i.test(s[0])
@@ -194,7 +195,7 @@ export function passages(docs: Source[]): Passage[] {
         .join(' ')
       const st = statement(ctx, 1, start)
       if (fields.year) st.years = [fields.year]
-      else if (fields.period) st.years = [fields.period]
+      else if (fields.period && !/^(before|after)$/i.test(fields.period)) st.years = [fields.period]
       if (!keys.length) {
         const numeric = cols.filter(
           (k) => !['year', 'period'].includes(k) && /^[$£€+-]?\d/.test(fields[k]),
@@ -223,10 +224,19 @@ export function passages(docs: Source[]): Passage[] {
           !!(q.values[0].unit && fields.unit && q.values[0].unit !== unit(fields.unit))
         )
       })
+      const hasPair = keys.length === 2
+      const validPair = [
+        'before,after',
+        'start,end',
+        'initial,final',
+        'baseline,final',
+        'baseline,after',
+        'min,max',
+        'low,high',
+        'numerator,denominator',
+      ].includes(keys.join(','))
       st.op =
-        ambiguous ||
-        (st.op === 'review' && magnitude.test(ctx)) ||
-        (keys.length === 2 && order.includes(keys[0]) === order.includes(keys[1]))
+        ambiguous || keys.length > 2 || (hasPair && !validPair) || magnitude.test(ctx)
           ? 'review'
           : keys.includes('low') || keys.includes('min')
             ? 'range'
@@ -253,7 +263,11 @@ export function passages(docs: Source[]): Passage[] {
         b.op === 'value' &&
         a.values.length === 1 &&
         b.values.length === 1 &&
-        a.terms.join(' ') === b.terms.join(' ') &&
+        a.terms.includes('before') &&
+        b.terms.includes('after') &&
+        a.terms.filter((w) => w !== 'before').join(' ') ===
+          b.terms.filter((w) => w !== 'after').join(' ') &&
+        Object.keys(a.scope).every((k) => k === stage || a.scope[k] === b.scope[k]) &&
         a.fields.year === b.fields.year &&
         a.values[0].unit === b.values[0].unit
       ) {
@@ -261,6 +275,8 @@ export function passages(docs: Source[]): Passage[] {
         paired.push({
           ...a,
           op: 'pair',
+          terms: a.terms.filter((w) => w !== 'before'),
+          scope: { ...a.scope, [stage]: 'Before → After' },
           years,
           values: [...a.values, ...b.values],
           end: b.end,

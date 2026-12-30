@@ -1,3 +1,4 @@
+import { comparisonRows } from './comparison.ts'
 import { Decimal } from 'decimal.js'
 import type { Candidate, Calculation, Finding, Passage, Statement, Quantity, Verdict } from './types.ts'
 import { statuses } from './types.ts'
@@ -32,9 +33,11 @@ function exact(x: Decimal, q: Quantity) {
 }
 export function retrieve(c: Statement, all: Passage[], v = 2) {
   const cited = c.text.match(/\[(\d+)\]/)
+  const collection = cited ? all.filter((p) => Number(cited[1]) === p.source + 1) : all
+  const paired = v === 2 ? comparisonRows(c, collection) : undefined
+  if (paired?.length) return paired
   const hits: Candidate[] = []
-  for (const p of all) {
-    if (cited && Number(cited[1]) !== p.source + 1) continue
+  for (const p of collection) {
     const common = c.terms.filter((t) => p.terms.includes(t)).length
     if (!common && !cited) continue
     let reason = ''
@@ -43,7 +46,7 @@ export function retrieve(c: Statement, all: Passage[], v = 2) {
       (v === 2 &&
         (common !== c.terms.length ||
           common !== p.terms.length ||
-          (p.terms.join(' ') !== c.terms.join(' ') && !p.fields)))
+          (p.terms.join(' ') !== c.terms.join(' ') && (!p.fields || c.op === 'ratio'))))
     )
       reason = 'Entity, metric or population differs.'
     else if (v === 2 && c.years.join() !== p.years.join())
@@ -53,6 +56,8 @@ export function retrieve(c: Statement, all: Passage[], v = 2) {
         ', source ' +
         (p.years.join('–') || 'unspecified') +
         '.'
+    else if (v === 2 && paired)
+      reason = 'Both sides of the comparison need matching rows in the same source.'
     const score = (reason ? 0 : 10) + common / Math.max(1, c.terms.length + p.terms.length)
     hits.push({ ...p, score, reason })
   }
@@ -62,6 +67,7 @@ function compute(c: Statement, p: Candidate, v: number) {
   const vs = p.values,
     q = c.values.at(-1)!
   if (
+    !p.role &&
     /\b(from|by)\b/i.test(c.text) &&
     /\bto\b/i.test(c.text) &&
     c.values.length === 1 &&
@@ -192,6 +198,35 @@ function compute(c: Statement, p: Candidate, v: number) {
   }
   return { calc, ok: exact(result, target), target }
 }
+// Comparison rows stay independent, verbatim citations. Only the arithmetic
+// receives a transient pair. Different baselines within one series are unsafe.
+function computeAll(claim: Statement, matches: Candidate[], version: number) {
+  if (!matches[0].role) return matches.map((p) => compute(claim, p, version))
+  const results = []
+  for (const group of new Set(matches.map((p) => p.groupId))) {
+    const rows = matches.filter((p) => p.groupId === group)
+    const before = rows.filter((p) => p.role === 'baseline')
+    const after = rows.filter((p) => p.role === 'comparison')
+    if (!before.length || !after.length) throw Error('Missing comparison endpoint.')
+    for (const left of before) {
+      for (const right of after) {
+        const a = left.values[0],
+          b = right.values[0]
+        if (!a.unit !== !b.unit) throw Error('Unit missing on one comparison row.')
+        results.push(compute(claim, { ...left, op: 'pair', values: [a, b] }, version))
+      }
+    }
+  }
+  return results
+}
+
+function correctionText(target: Quantity, rounded: string) {
+  const signedPrefix = target.raw.match(/^[+−-]([$€£₹])/)
+  if (signedPrefix)
+    return (rounded.startsWith('-') ? '-' : '') + signedPrefix[1] + rounded.replace(/^-/, '')
+  return target.raw.replace(/[+−-]?[\d,]+(?:\.\d+)?/, rounded)
+}
+
 export function verify(id: string, claim: Statement, candidates: Candidate[], v = 2): Finding {
   const base = {
     id,
@@ -207,7 +242,7 @@ export function verify(id: string, claim: Statement, candidates: Candidate[], v 
   if (relevant.length > 5)
     return abstain(review, 'More than five potential matches. Narrow the source collection.')
   try {
-    const results = relevant.map((p) => compute(claim, p, v))
+    const results = computeAll(claim, relevant, v)
     const { calc, ok, target } = results[0]
     if (results.some((r) => r.calc.result !== calc.result))
       return abstain(
@@ -233,7 +268,7 @@ export function verify(id: string, claim: Statement, candidates: Candidate[], v 
           ' the figure by ' +
           delta.abs().toDecimalPlaces(4) +
           ' percentage points.'
-      const fixed = target.raw.replace(/[+−-]?[\d,]+(?:\.\d+)?/, calc.rounded)
+      const fixed = correctionText(target, calc.rounded)
       correction =
         claim.text.slice(0, target.index) + fixed + claim.text.slice(target.index + target.raw.length)
     }

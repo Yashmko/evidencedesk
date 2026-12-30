@@ -180,3 +180,72 @@ test('two-row measurement CSV keeps both rows in the trace', async () => {
   assert.equal(f.candidates[0].endRow, 3)
   assert.equal(f.correction, 'Latency decreased by 20%.')
 })
+
+async function inspect(sentence: string, csv: string) {
+  const report = await file('report.md', sentence)
+  const sources = [await file('ledger.csv', csv)]
+  const claims = extract(report)
+  assert.equal(claims.length, 1)
+  return evaluate(verify('test', claims[0], retrieve(claims[0], passages(sources))), {
+    report,
+    sources,
+    model: false,
+  })
+}
+test('named comparison uses the reference population as denominator, regardless of row order', async () => {
+  const f = await inspect(
+    'In 2024, revenue was 30% higher in North than in South.',
+    'region,metric,year,value\nNorth,revenue,2024,125\nSouth,revenue,2024,100',
+  )
+  assert.equal(f.verdict, 'CONTRADICTED', f.explanation)
+  assert.equal(f.correction, 'In 2024, revenue was 25% higher in North than in South.')
+  assert.deepEqual(
+    f.candidates.map((p) => [p.role, p.row]),
+    [
+      ['baseline', 3],
+      ['comparison', 2],
+    ],
+  )
+  assert.equal(f.calculation?.result, '25')
+})
+test('dated series preserve each cited row and reported direction', async () => {
+  const f = await inspect(
+    'North revenue increased by 20% from 2023 to 2024.',
+    'region,metric,year,value\nNorth,revenue,2024,125\nNorth,revenue,2023,100',
+  )
+  assert.equal(f.correction, 'North revenue increased by 25% from 2023 to 2024.', f.explanation)
+  const v = await inspect(
+    'Between 2022 and 2023 visits rose by 10%.',
+    'metric,year,value\nvisits,2022,100\nvisits,2023,110',
+  )
+  assert.equal(v.verdict, 'SUPPORTED', v.explanation)
+})
+test('mismatched groups and conflicting baselines cannot substantiate a comparison', async () => {
+  const sentence = 'Rural visits grew by 20% from 2022 to 2023.'
+  const csv = 'population,metric,year,value\nRural,visits,2022,100\n'
+  assert.equal((await inspect(sentence, csv + 'Urban,visits,2023,120')).verdict, 'INSUFFICIENT EVIDENCE')
+  assert.equal(
+    (await inspect(sentence, csv + 'Rural,visits,2023,120\nRural,visits,2022,110')).verdict,
+    'CONFLICTING EVIDENCE',
+  )
+})
+test('single endpoints and ordered ratios require the right context', async () => {
+  for (const [report, csv] of [
+    ['Production was 250 units after rollout.', 'metric,value\nProduction before rollout,250'],
+    ['The ratio of men to women was 3:1.', 'metric,numerator,denominator\nwomen to men,3,1'],
+    [
+      'In 2022, the U.S. unemployment rate was 3.6%.',
+      'country,metric,year,value\nCanada,unemployment rate,2022,3.6%',
+    ],
+  ])
+    assert.equal((await inspect(report, csv)).verdict, 'INSUFFICIENT EVIDENCE', report)
+})
+test('currency signs survive extraction and corrections change the sign only once', async () => {
+  const f = await inspect('Profit was -$50.', 'metric,value\nProfit,$50')
+  assert.equal(f.claim.values[0].n, '-50')
+  assert.equal(f.correction, 'Profit was $50.')
+  assert.equal(
+    (await inspect('Profit was -$50.', 'metric,value\nProfit,-$35')).correction,
+    'Profit was -$35.',
+  )
+})

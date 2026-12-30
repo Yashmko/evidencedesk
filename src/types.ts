@@ -25,7 +25,12 @@ export type Passage = Statement & {
   endRow?: number
   fields?: Record<string, string>
 }
-export type Candidate = Passage & { reason: string; score: number }
+export type Candidate = Passage & {
+  reason: string
+  score: number
+  role?: 'baseline' | 'comparison'
+  groupId?: number
+}
 export type Calculation = {
   expression: string
   operation: string

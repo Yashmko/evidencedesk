@@ -20,6 +20,7 @@ function references(a: Audit, f: Finding) {
     .map((p) => {
       const d = a.sources[p.source]
       return (
+        (p.role ? p.role + ' · ' : '') +
         '[' +
         (p.source + 1) +
         '] ' +
