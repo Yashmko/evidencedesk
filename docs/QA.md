@@ -8,6 +8,10 @@ The [two-row comparison](screens/comparison.png) uses South as the denominator e
 
 The [release scores](../benchmarks/release-scores.json) reproduce the earlier verdicts. Both raw sets of scored rows matched the original JSON byte for byte. V2 took 10.47 seconds and the worker peaked at 453.5 MiB. The [three interrupted runs](../benchmarks/release-recovery.json) retained their committed prefixes, completed all 24 claims and matched an uninterrupted run. A separate [model integration run](../benchmarks/release-model.json) used local llama.cpp and SmolLM2 with synthetic evidence.
 
+## Export review
+
+Following the clean-clone run, the presentation layer gained source column headings in PDF, HTML and CSV, print pagination, and a shared number formatter. Two additional tests raise the unit and component count to 37. We rasterized the [sample PDF](example/audit.pdf), extracted all 50 finding headings from a 26-page print stress case, and reviewed the [standalone report](example/audit.html) with scripts disabled at 320 pixels.
+
 ## Earlier checks · 29 December 2026
 
 Node 24.22.3 · Linux x86-64 · local Chromium via Playwright.

@@ -1,2 +1,4 @@
 "ID","Page","Claim","Verdict","Explanation","Evidence","Formula","Result","Unit","Correction","Decision"
-"91e796e8-9425-4e54-84b9-a5f7d1280428-0","1","Response latency decreased by 25%.","CONTRADICTED","The report overstates the figure by 5 percentage points.","[1] latency.csv row 2 · Response latency,250,200,ms","(250 − 200) ÷ 250 × 100","20","%","Response latency decreased by 20%.","approved"
+"91e796e8-9425-4e54-84b9-a5f7d1280428-0","1","Response latency decreased by 25%.","CONTRADICTED","The report overstates the figure by 5 percentage points.","[1] latency.csv row 2
+metric,before,after,unit
+Response latency,250,200,ms","(250 − 200) ÷ 250 × 100","20","%","Response latency decreased by 20%.","approved"

@@ -74,6 +74,17 @@ try {
     assert.match(readFileSync('artifacts/audit.' + f, 'utf8'), /CONTRADICTED/)
   const pdf = await ingest({ name: 'audit.pdf', data: readFileSync('artifacts/audit.pdf', 'base64') })
   assert.match(pdf.pages.join(''), /CONTRADICTED/)
+  const standalone = await browser.newPage({
+    viewport: { width: 320, height: 844 },
+    javaScriptEnabled: false,
+  })
+  await standalone.setContent(readFileSync('artifacts/audit.html', 'utf8'))
+  assert.match(await standalone.locator('blockquote').innerText(), /Response latency,250,200,ms/)
+  assert.match(await standalone.locator('blockquote').innerText(), /metric,before,after,unit/)
+  assert.match(await standalone.locator('strong').innerText(), /decreased by 20%/)
+  assert.ok(await standalone.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  await standalone.screenshot({ path: 'artifacts/standalone-mobile.png', fullPage: true })
+  await standalone.close()
   await app.restart()
   await page.reload()
   await page.getByText('Correction approved', { exact: true }).waitFor()

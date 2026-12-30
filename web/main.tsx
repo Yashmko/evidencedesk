@@ -43,6 +43,7 @@ import {
   type Candidate,
   type Verdict,
 } from '../src/types.ts'
+import { quantity, equation } from '../src/presentation.ts'
 import './style.css'
 type Config = { hosts: string[]; samples: string[][]; preview: Finding; model: string }
 const title = [
@@ -397,8 +398,7 @@ function Inspector({ a, i, act }: { a: Audit; i: number; act: (kind: string, slo
           ...f.candidates
             .filter((p, j) => !p.reason || j === 0)
             .map((p) => a.sources[p.source].name + ' · ' + p.text),
-          calc?.expression,
-          calc?.result,
+          calc && equation(calc),
           f.correction,
         ]
           .filter(Boolean)
@@ -462,12 +462,7 @@ function Inspector({ a, i, act }: { a: Audit; i: number; act: (kind: string, slo
         <div className="calc">
           <span className="kicker">Calculation</span>
           <code>
-            {calc.expression} ={' '}
-            <b>
-              {calc.rounded}
-              {calc.unit === '%' ? '' : ' '}
-              {calc.unit}
-            </b>
+            {calc.expression} = <b>{quantity(calc.rounded, calc.unit)}</b>
           </code>
         </div>
       )}

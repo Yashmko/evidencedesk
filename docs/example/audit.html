@@ -1,1 +1,40 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>EvidenceDesk audit</title><style>body{font:17px/1.6 system-ui;color:#202824;background:#fafaf6;margin:5% auto;max-width:760px;padding:20px;overflow-wrap:anywhere}h1,h3{font:36px Georgia}h2{font-size:15px;border-top:1px solid #ccd5cf;padding-top:24px;color:#245b49}h3{font-size:24px}blockquote,code{margin:10px 0;display:block;white-space:pre-wrap;padding:14px;background:#e7ede8}</style><h1>EvidenceDesk</h1><h2>performance.txt</h2><p>2026-12-29T18:30:46.307Z · complete · 1 / 1 findings</p><p>SUPPORTED 0 · CONTRADICTED 1 · INSUFFICIENT EVIDENCE 0 · CONFLICTING EVIDENCE 0 · NEEDS HUMAN REVIEW 0</p><p>Approved edits 1 · Unresolved issues 0</p><p>Limited to recognized numerical statements and supplied evidence. Check scope, rounding and source quality before publication.</p><h2>1   CONTRADICTED · offset 109</h2><h3>Response latency decreased by 25%.</h3><blockquote>[1] latency.csv row 2 · Response latency,250,200,ms</blockquote><code>(250 − 200) ÷ 250 × 100 = 20 %</code><p>The report overstates the figure by 5 percentage points.</p><strong>approved · Response latency decreased by 20%.</strong><h2>Source register</h2><p>[1] latency.csv · 2026-12-29T18:30:46.301Z · SHA-256 0808719ab77f6108fedd7dc6c2bc8fe9cdd5fedc82f341337bd051cd01b3ba74 </p>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>EvidenceDesk · performance.txt</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:3rem clamp(18px,6vw,64px);max-width:56rem;font:16px/1.55 system-ui,sans-serif;color:#202824;background:#f9f9f6;overflow-wrap:anywhere}
+header,footer{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:12px;color:#245b49}
+header{border-bottom:2px solid #245b49;padding:0 0 12px;font:bold 25px Georgia,serif}
+header span,footer,h2,small{font:13px/1.5 system-ui,sans-serif;letter-spacing:.035em}
+footer,h2{border-top:1px solid #cdd6cf;padding-top:1.3rem;margin:2rem 0 .7rem;color:#245b49}
+h1,h3,strong{font:normal clamp(27px,5vw,40px)/1.18 Georgia,serif;margin:1rem 0}
+h2{font-weight:650;color:#245b49;break-after:avoid}
+.issue{color:#a23629}
+h3,strong{font-size:1.45rem}
+strong{display:block;color:#1a513d;margin-top:4px}
+small{display:block;color:#52605a;margin:.6rem 0;white-space:pre-wrap}
+p{margin:.6rem 0}
+blockquote,code{margin:1rem 0;display:block;white-space:pre-wrap;font:14px/1.65 ui-monospace,monospace;padding:1rem;break-inside:avoid}
+blockquote{background:#fff;border:1px solid #dbe1da;border-left:3px solid #97b4a3}
+code{background:#e7f0e8;color:#184935;font-size:1rem}
+@media print{body{background:white;padding:0}h3,small{break-after:avoid}code{border:1px solid #ccc}}
+</style></head><body><header>EvidenceDesk<span>NUMERICAL AUDIT</span></header>
+<main><h1>performance.txt</h1>
+<small>2026-12-29 18:30 UTC   /   1 claim reviewed</small>
+<p>1 contradicted</p>
+<p>1 approved   ·   0 rejected   ·   0 unresolved</p>
+<small>This audit covers recognized numerical statements and the supplied evidence. Review context, rounding and source quality before publication.</small>
+<h2 class="issue">1   CONTRADICTED · offset 109</h2>
+<h3>Response latency decreased by 25%.</h3>
+<blockquote>[1] latency.csv row 2
+metric,before,after,unit
+Response latency,250,200,ms</blockquote>
+<code>(250 − 200) ÷ 250 × 100 = 20%</code>
+<p>The report overstates the figure by 5 percentage points.</p>
+<small>CORRECTION   /   APPROVED</small>
+<strong>Response latency decreased by 20%.</strong>
+<h2>Source register</h2>
+<small>[1] latency.csv · 2026-12-29T18:30:46.301Z
+SHA-256 0808719ab77f6108fedd7dc6c2bc8fe9cdd5fedc82f341337bd051cd01b3ba74</small></main><footer>EvidenceDesk · 91e796e8-9425-4e54-84b9-a5f7d1280428</footer></body></html>

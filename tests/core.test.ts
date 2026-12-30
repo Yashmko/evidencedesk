@@ -249,3 +249,33 @@ test('currency signs survive extraction and corrections change the sign only onc
     'Profit was -$35.',
   )
 })
+
+test('standalone export retains evidence headings and treats markup as plain text', async () => {
+  const { render } = await import('../src/export.ts')
+  const example = JSON.parse(readFileSync('docs/example/audit.json', 'utf8'))
+  example.title = '<i>Working draft</i>'
+  const html = String(await render(example, 'html'))
+  assert.match(html, /&lt;i&gt;Working draft&lt;\/i&gt;/)
+  assert.match(html, /metric,before,after,unit\nResponse latency,250,200,ms/)
+  assert.match(html, /20%/)
+  const ledger = String(await render(example, 'csv'))
+  assert.match(ledger, /metric,before,after,unit\nResponse latency,250,200,ms/)
+})
+test('print pagination retains the first and last finding and the bibliography', async () => {
+  const { render } = await import('../src/export.ts')
+  const a = JSON.parse(readFileSync('docs/example/audit.json', 'utf8'))
+  a.findings = Array.from({ length: 12 }, (_, i) => ({
+    ...a.findings[0],
+    claim: { ...a.findings[0].claim, text: 'Check number ' + (i + 1) + ' on report.' },
+  }))
+  a.done = a.total = a.summary.CONTRADICTED = 12
+  const data = Buffer.from(await render(a, 'pdf')).toString('base64')
+  const { pages } = await ingest({ name: 'long.pdf', data })
+  assert.ok(pages.length > 1)
+  assert.equal(pages.filter((p) => p.includes('EvidenceDesk')).length, pages.length)
+  const all = pages.join(' ')
+  assert.match(all, /Check number 1 on report/)
+  assert.match(all, /Check number 12 on report/)
+  assert.match(all, /Source register/)
+  assert.equal(all.match(/CONTRADICTED/g)?.length, 12)
+})
