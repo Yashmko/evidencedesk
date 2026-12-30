@@ -1,0 +1,64 @@
+{
+  "timestamp": "2026-12-29T18:31:45.472Z",
+  "numbers": [
+    435,
+    4436,
+    3499,
+    250,
+    3208,
+    325,
+    2468,
+    4474,
+    1350,
+    2274,
+    266,
+    4770,
+    637,
+    4509,
+    3067,
+    2865,
+    4704,
+    856,
+    2902,
+    1070,
+    3455,
+    1557,
+    2348,
+    1529
+  ],
+  "results": [
+    {
+      "point": 3,
+      "resumedAt": "compare_values",
+      "saved": 3,
+      "recoveryMs": 4784,
+      "completionMs": 7876,
+      "duplicateWrites": 0,
+      "repeatedComparisons": 0,
+      "complete": 24,
+      "semanticMatch": true
+    },
+    {
+      "point": 12,
+      "resumedAt": "check_citations",
+      "saved": 12,
+      "recoveryMs": 3951,
+      "completionMs": 5373,
+      "duplicateWrites": 0,
+      "repeatedComparisons": 0,
+      "complete": 24,
+      "semanticMatch": true
+    },
+    {
+      "point": 21,
+      "resumedAt": "compare_values",
+      "saved": 21,
+      "recoveryMs": 4402,
+      "completionMs": 4688,
+      "duplicateWrites": 0,
+      "repeatedComparisons": 0,
+      "complete": 24,
+      "semanticMatch": true
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Release verification
+
+2026-12-29 · Node 24.22.3 · Linux x86-64 · local Chromium via Playwright.
+
+A new Git clone at 3ee557a ran npm ci with the lockfile, npm audit, type checking, lint, 30 unit and component checks, production build, browser automation, process recovery and held-out evaluation. Code and dependencies were unchanged by the subsequent documentation and media packaging. See [console output](clean-clone.txt), [dependency check](npm-audit.json), [repeat scores](../benchmarks/clean-scores.json) and [repeat interruption timings](../benchmarks/clean-recovery.json).
+
+Browser sweeps checked 320, 375, 390, 768, 1024, 1366, 1440 and 1920 CSS pixels. The suite exercises uploads, pasted text without evidence, review, rejection, undo, approval, source inspector, cancellation, resume, server restart, history search and deletion. The API downloads were opened, checked for expected content and independently replayed. PDF output was rasterized and inspected. Screenshots are in [screens](screens/). The initial laptop view clipped the lower sample action. Pass one reduced vertical spacing. Pass two addressed the rotated mobile sample overflow, headline wraps, evidence dialog portal and action visibility. A later review removed unrelated candidate rows from the primary inspector.
+
+Additional checks on synthetic and public inputs covered a no-number report with an explicit failed state, a DOCX report with a two-row CSV, browser closure during a 50-claim audit, a direct Census HTTPS fetch and the optional model path. The browser-closed run finished 50/50. The fetched PDF had SHA-256 7775e3533e03f914af2ddffc63615194a2cdaf71d01336959743c47a9e8150bc. The PDF text included the right number but insufficient scope on that line. The verifier abstained. The [model smoke result](../benchmarks/local-model.json) includes the local ranking event and deterministic result.
+
+The demo was recorded during development before DOCX and optional public-link controls were added. It uses the actual local deterministic build. Captions report process IDs and saved counts observed during recording. The recording script reads the genuine trace and score files for the final two views. H.264 frames were sampled during review. The clip is silent by design.

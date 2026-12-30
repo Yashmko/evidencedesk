@@ -1,0 +1,304 @@
+{
+  "id": "91e796e8-9425-4e54-84b9-a5f7d1280428",
+  "workflow": "6c58efc0-2df1-46af-9f46-98f7c3ce4081",
+  "title": "performance.txt",
+  "status": "complete",
+  "total": 1,
+  "done": 1,
+  "created": "2026-12-29T18:30:46.307Z",
+  "stage": "Complete",
+  "attempts": 1,
+  "checkpoint": "2026-12-29T18:30:48.988Z",
+  "report": {
+    "name": "performance.txt",
+    "pages": [
+      "Performance review\n\nWe measured response latency before and after the rollout using the same test workload.\n\nResponse latency decreased by 25%.\n\nThe release team will use these results to decide whether to expand the rollout.\n"
+    ],
+    "sha256": "c86484e472b814142ae7506da2d2751baa85759d384260a9375bffa68121b5d4",
+    "retrieved": "2026-12-29T18:30:46.296Z"
+  },
+  "sources": [
+    {
+      "name": "latency.csv",
+      "pages": [
+        "metric,before,after,unit\nResponse latency,250,200,ms\n"
+      ],
+      "sha256": "0808719ab77f6108fedd7dc6c2bc8fe9cdd5fedc82f341337bd051cd01b3ba74",
+      "retrieved": "2026-12-29T18:30:46.301Z"
+    }
+  ],
+  "model": false,
+  "claims": [
+    {
+      "text": "Response latency decreased by 25%.",
+      "page": 1,
+      "start": 109,
+      "end": 143,
+      "values": [
+        {
+          "raw": "25%",
+          "n": "25",
+          "unit": "%",
+          "index": 30
+        }
+      ],
+      "years": [],
+      "terms": [
+        "latency"
+      ],
+      "op": "decrease percent",
+      "scope": {
+        "context": "latency",
+        "period": ""
+      }
+    }
+  ],
+  "summary": {
+    "SUPPORTED": 0,
+    "CONTRADICTED": 1,
+    "INSUFFICIENT EVIDENCE": 0,
+    "CONFLICTING EVIDENCE": 0,
+    "NEEDS HUMAN REVIEW": 0
+  },
+  "events": [
+    {
+      "at": "2026-12-29T18:30:46.308Z",
+      "label": "Queued",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-29T18:30:48.564Z",
+      "label": "Reading report",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-29T18:30:48.647Z",
+      "label": "Identifying claims",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-29T18:30:48.683Z",
+      "label": "Locating evidence",
+      "detail": "Claim 1"
+    },
+    {
+      "at": "2026-12-29T18:30:48.695Z",
+      "label": "Checking calculations",
+      "detail": "Claim 1"
+    },
+    {
+      "at": "2026-12-29T18:30:48.705Z",
+      "label": "Reviewing findings",
+      "detail": "Claim 1"
+    },
+    {
+      "at": "2026-12-29T18:30:48.939Z",
+      "label": "Preparing audit",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-29T18:30:48.988Z",
+      "label": "Complete",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-29T18:30:50.971Z",
+      "label": "Correction rejected",
+      "detail": "Claim 1"
+    },
+    {
+      "at": "2026-12-29T18:30:51.120Z",
+      "label": "Correction reset",
+      "detail": "Claim 1"
+    },
+    {
+      "at": "2026-12-29T18:30:51.279Z",
+      "label": "Correction approved",
+      "detail": "Claim 1"
+    }
+  ],
+  "findings": [
+    {
+      "id": "91e796e8-9425-4e54-84b9-a5f7d1280428-0",
+      "claim": {
+        "text": "Response latency decreased by 25%.",
+        "page": 1,
+        "start": 109,
+        "end": 143,
+        "values": [
+          {
+            "raw": "25%",
+            "n": "25",
+            "unit": "%",
+            "index": 30
+          }
+        ],
+        "years": [],
+        "terms": [
+          "latency"
+        ],
+        "op": "decrease percent",
+        "scope": {
+          "context": "latency",
+          "period": ""
+        }
+      },
+      "candidates": [
+        {
+          "text": "Response latency,250,200,ms",
+          "page": 1,
+          "start": 25,
+          "end": 52,
+          "values": [
+            {
+              "raw": "250",
+              "n": "250",
+              "unit": "ms",
+              "index": 0
+            },
+            {
+              "raw": "200",
+              "n": "200",
+              "unit": "ms",
+              "index": 0
+            }
+          ],
+          "years": [],
+          "terms": [
+            "latency"
+          ],
+          "op": "pair",
+          "scope": {
+            "metric": "Response latency",
+            "unit": "ms"
+          },
+          "row": 2,
+          "source": 0,
+          "fields": {
+            "metric": "Response latency",
+            "before": "250",
+            "after": "200",
+            "unit": "ms"
+          },
+          "score": 10.5,
+          "reason": ""
+        }
+      ],
+      "at": "2026-12-29T18:30:48.697Z",
+      "checks": {
+        "statement": 1,
+        "passage0": 1,
+        "correction": 1,
+        "grounded": 1
+      },
+      "verdict": "CONTRADICTED",
+      "explanation": "The report overstates the figure by 5 percentage points.",
+      "calculation": {
+        "expression": "(250 − 200) ÷ 250 × 100",
+        "operation": "relative",
+        "operands": [
+          "250",
+          "200",
+          "250"
+        ],
+        "result": "20",
+        "unit": "%",
+        "rounded": "20"
+      },
+      "correction": "Response latency decreased by 20%.",
+      "decision": "approved"
+    }
+  ],
+  "trace": [
+    {
+      "name": "extract_claims",
+      "traceId": "5a53ee5403d34b099d72b32c44f96d5c",
+      "spanId": "20af5579f38d471f",
+      "traceFlags": 1,
+      "parent": "f8856b2409384e9c",
+      "durationMs": 7.977153,
+      "attributes": {
+        "audit": "91e796e8-9425-4e54-84b9-a5f7d1280428",
+        "slot": -1
+      },
+      "status": {
+        "code": 0
+      }
+    },
+    {
+      "name": "find_evidence",
+      "traceId": "5a53ee5403d34b099d72b32c44f96d5c",
+      "spanId": "1821834a9abc4d9f",
+      "traceFlags": 1,
+      "parent": "f8856b2409384e9c",
+      "durationMs": 5.289507,
+      "attributes": {
+        "audit": "91e796e8-9425-4e54-84b9-a5f7d1280428",
+        "slot": 0
+      },
+      "status": {
+        "code": 0
+      }
+    },
+    {
+      "name": "compare_values",
+      "traceId": "5a53ee5403d34b099d72b32c44f96d5c",
+      "spanId": "4bf61e3cf61c4591",
+      "traceFlags": 1,
+      "parent": "f8856b2409384e9c",
+      "durationMs": 6.187578,
+      "attributes": {
+        "audit": "91e796e8-9425-4e54-84b9-a5f7d1280428",
+        "slot": 0
+      },
+      "status": {
+        "code": 0
+      }
+    },
+    {
+      "name": "check_citations",
+      "traceId": "5a53ee5403d34b099d72b32c44f96d5c",
+      "spanId": "a00b6a2c737741a2",
+      "traceFlags": 1,
+      "parent": "f8856b2409384e9c",
+      "durationMs": 9.257252,
+      "attributes": {
+        "audit": "91e796e8-9425-4e54-84b9-a5f7d1280428",
+        "slot": 0
+      },
+      "status": {
+        "code": 0
+      }
+    },
+    {
+      "name": "publish_audit",
+      "traceId": "5a53ee5403d34b099d72b32c44f96d5c",
+      "spanId": "0f9e286cd09a43a5",
+      "traceFlags": 1,
+      "parent": "f8856b2409384e9c",
+      "durationMs": 40.822486,
+      "attributes": {
+        "audit": "91e796e8-9425-4e54-84b9-a5f7d1280428",
+        "slot": 1
+      },
+      "status": {
+        "code": 0
+      }
+    },
+    {
+      "name": "Audit report",
+      "traceId": "5a53ee5403d34b099d72b32c44f96d5c",
+      "spanId": "f8856b2409384e9c",
+      "traceFlags": 1,
+      "durationMs": 614.625894,
+      "attributes": {
+        "audit": "91e796e8-9425-4e54-84b9-a5f7d1280428",
+        "workflow": "6c58efc0-2df1-46af-9f46-98f7c3ce4081"
+      },
+      "status": {
+        "code": 0
+      }
+    }
+  ],
+  "draft": "Performance review\n\nWe measured response latency before and after the rollout using the same test workload.\n\nResponse latency decreased by 20%.\n\nThe release team will use these results to decide whether to expand the rollout.\n"
+}
