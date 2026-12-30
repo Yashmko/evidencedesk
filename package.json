@@ -20,7 +20,7 @@
     "results": "node scripts/results.ts",
     "test:model": "node scripts/model.ts"
   },
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "dependencies": {
     "@fastify/static": "11.0.0",
